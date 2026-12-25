@@ -1,0 +1,275 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, Search, Shuffle, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import { COMPLETE_TOOLS, searchTools } from "@/lib/complete-tools";
+import { useLanguage } from "@/lib/i18n";
+import { TOTAL_TOOLS_COUNT, getPopularBentoTools, toWebpAsset } from "@/lib/site-metrics";
+
+export function OceanWaveHero() {
+  const navigate = useNavigate();
+  const [term, setTerm] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const { t } = useLanguage();
+
+  const suggestions = useMemo(() => {
+    const query = term.trim();
+    if (!query) {
+      return getPopularBentoTools();
+    }
+    return searchTools(query).slice(0, 6);
+  }, [term]);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+    };
+  }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowSuggestions(false);
+    navigate({ to: "/tools", search: { q: term.trim() || undefined, page: 1 } });
+  };
+
+  const handleSurpriseMe = () => {
+    const available = COMPLETE_TOOLS.filter((tool) => !tool.isUnavailable);
+    const pool = available.length > 0 ? available : COMPLETE_TOOLS;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    if (picked) {
+      navigate({ to: `/tools/${picked.slug}` });
+    }
+  };
+
+  return (
+    <section className="surface-hero relative z-20 flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center overflow-x-clip border-b border-border/70">
+      {/* Decorative Background Layer (clipped independently so search dropdown never clips) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Soft Glowing Yellow Sun */}
+        <div className="hero-sun-halo absolute -top-28 -right-20 size-72 rounded-full sm:-top-24 sm:right-[2%] sm:size-96 lg:right-[6%] lg:size-[28rem]" />
+        <div className="absolute -top-6 -right-6 size-24 rounded-full bg-accent/80 shadow-[0_0_64px_color-mix(in_oklab,var(--accent)_55%,transparent)] dark:bg-accent/65 sm:top-8 sm:right-[10%] sm:size-28 lg:top-12 lg:right-[15%] lg:size-32" />
+
+        {/* Three Slowly Moving Blue SVG Waves (20s CSS loop) */}
+        <div className="absolute right-0 bottom-0 left-0 h-40 overflow-hidden sm:h-52 lg:h-60">
+          {/* Wave 1 — Back */}
+          <svg
+            viewBox="0 0 1440 240"
+            preserveAspectRatio="none"
+            className="hero-wave-back absolute bottom-0 left-0 -ml-[6%] h-full w-[114%] text-primary/10 dark:text-primary/14"
+          >
+            <path
+              fill="currentColor"
+              d="M0,120 C240,196 420,28 720,104 C1020,180 1200,48 1440,116 L1440,240 L0,240 Z"
+            />
+          </svg>
+          {/* Wave 2 — Middle */}
+          <svg
+            viewBox="0 0 1440 240"
+            preserveAspectRatio="none"
+            className="hero-wave-mid absolute bottom-0 left-0 -ml-[6%] h-[84%] w-[114%] text-primary/14 dark:text-primary/20"
+          >
+            <path
+              fill="currentColor"
+              d="M0,148 C300,72 540,204 840,132 C1100,68 1280,164 1440,120 L1440,240 L0,240 Z"
+            />
+          </svg>
+          {/* Wave 3 — Front */}
+          <svg
+            viewBox="0 0 1440 240"
+            preserveAspectRatio="none"
+            className="hero-wave-front absolute bottom-0 left-0 -ml-[6%] h-[62%] w-[114%] text-primary/18 dark:text-primary/28"
+          >
+            <path
+              fill="currentColor"
+              d="M0,168 C260,218 520,118 780,168 C1040,216 1240,136 1440,164 L1440,240 L0,240 Z"
+            />
+          </svg>
+        </div>
+      </div>
+
+      {/* Main Centered Hero Content */}
+      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-20">
+        <p className="text-sm font-semibold tracking-wide text-primary sm:text-base">
+          {t.hero.eyebrow}
+        </p>
+
+        <h1 className="mx-auto mt-4 max-w-4xl text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+          {t.hero.titleStart}
+          <span className="text-gradient-brand">{t.hero.titleHighlight}</span>
+        </h1>
+
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {t.hero.subtitle}
+        </p>
+
+        {/* Frosted White Glass Search Bar with Blue Focus Glow & Suggestions Dropdown */}
+        <div ref={searchBoxRef} className="relative mx-auto mt-9 w-full max-w-2xl text-left">
+          <form
+            onSubmit={handleSearch}
+            role="search"
+            aria-label="Search all tools"
+            className="ocean-search-glass flex w-full items-center gap-1.5 rounded-full p-1.5 pl-4 sm:gap-2 sm:p-2 sm:pl-5"
+          >
+            <label htmlFor="home-search-input" className="sr-only">
+              {t.hero.searchPlaceholder}
+            </label>
+            <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
+            <div className="relative min-w-0 flex-1">
+              {!term ? (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 flex w-full items-center truncate text-left text-base text-muted-foreground"
+                >
+                  <span className="truncate sm:hidden">
+                    {`${t.nav.search} ${TOTAL_TOOLS_COUNT} ${t.nav.tools.toLowerCase()}...`}
+                  </span>
+                  <span className="hidden truncate sm:inline">{t.hero.searchPlaceholder}</span>
+                </span>
+              ) : null}
+              <input
+                ref={inputRef}
+                id="home-search-input"
+                value={term}
+                autoComplete="off"
+                aria-expanded={showSuggestions}
+                aria-controls="hero-search-suggestions"
+                onFocus={() => setShowSuggestions(true)}
+                onChange={(e) => {
+                  setTerm(e.target.value);
+                  setShowSuggestions(true);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setShowSuggestions(false);
+                    inputRef.current?.blur();
+                  }
+                }}
+                className="min-h-[46px] w-full min-w-0 bg-transparent text-base text-foreground outline-none"
+              />
+            </div>
+            {term ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setTerm("");
+                  inputRef.current?.focus();
+                }}
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
+            <button
+              type="submit"
+              className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-transform duration-150 hover:brightness-105 active:scale-[0.98] cursor-pointer sm:px-6 whitespace-nowrap"
+            >
+              {t.hero.searchButton}
+            </button>
+          </form>
+
+          {/* Suggested Tools Dropdown */}
+          {showSuggestions ? (
+            <div
+              id="hero-search-suggestions"
+              data-testid="hero-search-suggestions"
+              role="listbox"
+              aria-label="Suggested tools"
+              className="page-enter absolute top-full right-0 left-0 z-50 mt-2.5 max-h-[340px] overflow-y-auto rounded-[24px] border border-border bg-white/95 p-2 shadow-lift backdrop-blur-xl dark:bg-[oklch(0.205_0.052_252/0.96)]"
+            >
+              <p className="px-3 pt-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {term.trim() ? t.nav.tools : t.sections.popularTitle}
+              </p>
+              {suggestions.length > 0 ? (
+                <ul className="space-y-0.5">
+                  {suggestions.map((tool) => (
+                    <li key={tool.slug} role="option" aria-selected="false">
+                      <Link
+                        to={`/tools/${tool.slug}`}
+                        onClick={() => setShowSuggestions(false)}
+                        className="flex min-h-[52px] items-center gap-3 rounded-2xl px-3 py-2 transition-colors hover:bg-primary-soft/80 dark:hover:bg-primary/15"
+                      >
+                        <img
+                          src={toWebpAsset(tool.image)}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          className="size-9 shrink-0 rounded-xl bg-muted/40 object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-base font-semibold text-foreground">
+                            {tool.title}
+                          </p>
+                          <p className="truncate text-sm text-muted-foreground">{tool.summary}</p>
+                        </div>
+                        <ArrowRight
+                          className="size-4 shrink-0 text-primary opacity-75"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-3 py-4 text-center text-base text-muted-foreground">
+                  No matching tools found.
+                </p>
+              )}
+              <div className="mt-1 border-t border-border/60 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowSuggestions(false);
+                    navigate({
+                      to: "/tools",
+                      search: { q: term.trim() || undefined, page: 1 },
+                    });
+                  }}
+                  className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl text-sm font-semibold text-primary transition-colors hover:bg-primary-soft/70 cursor-pointer"
+                >
+                  <span>{t.sections.viewAllTools}</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Primary Action Row: Single Yellow Main Button + Ocean Glass Secondary */}
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            to="/tools"
+            search={{ page: 1 }}
+            data-testid="primary-yellow-cta"
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-accent-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:w-auto whitespace-nowrap"
+          >
+            <span>{t.hero.exploreCta}</span>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            onClick={handleSurpriseMe}
+            data-testid="surprise-me-btn"
+            className="ocean-glass inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-border px-7 text-base font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary active:scale-[0.98] sm:w-auto cursor-pointer whitespace-nowrap"
+          >
+            <Shuffle className="size-4 text-primary" aria-hidden="true" />
+            <span>{t.hero.surpriseMe}</span>
+          </button>
+        </div>
+
+        <p className="sr-only">Total available tools: {TOTAL_TOOLS_COUNT}</p>
+      </div>
+    </section>
+  );
+}
