@@ -49,9 +49,9 @@ import java.util.Locale;
 public class MainActivity extends Activity {
 
     private static final int FILE_CHOOSER_REQUEST = 1001;
-    private static final String DEFAULT_URL = "https://toolnami.lovable.app";
     private static final String OFFLINE_ASSET = "file:///android_asset/offline.html";
 
+    private String defaultUrl;
     private WebView webView;
     private ProgressBar progressBar;
     private ValueCallback<Uri[]> filePathCallback;
@@ -65,6 +65,8 @@ public class MainActivity extends Activity {
         // Switch from splash theme to normal app theme before inflating
         setTheme(R.style.Theme_ToolNami);
         super.onCreate(savedInstanceState);
+
+        defaultUrl = getString(R.string.app_url);
 
         FrameLayout root = new FrameLayout(this);
         root.setLayoutParams(new ViewGroup.LayoutParams(
@@ -98,12 +100,23 @@ public class MainActivity extends Activity {
         applySystemBarAppearance(isNightMode());
         configureWebView();
 
-        // Handle deep link if launched from https://toolnami.lovable.app/...
+        // Clear stale HTTP disk cache once when app updates so fresh web updates always show
+        if (savedInstanceState == null && isNetworkAvailable()) {
+            android.content.SharedPreferences prefs = getSharedPreferences("tn_app", MODE_PRIVATE);
+            int lastVersion = prefs.getInt("last_ver", 0);
+            int currentVersion = 2;
+            if (lastVersion != currentVersion) {
+                webView.clearCache(true);
+                prefs.edit().putInt("last_ver", currentVersion).apply();
+            }
+        }
+
+        // Handle deep link if launched from the flavor host
         Intent intent = getIntent();
         Uri launchData = intent != null ? intent.getData() : null;
         String startUrl = (launchData != null && isAllowedInternalHost(launchData.getHost()))
                 ? launchData.toString()
-                : DEFAULT_URL;
+                : defaultUrl;
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
@@ -134,7 +147,7 @@ public class MainActivity extends Activity {
 
         String ua = s.getUserAgentString();
         if (ua != null && !ua.contains("ToolNamiApp")) {
-            s.setUserAgentString(ua + " ToolNamiApp/1.0.0");
+            s.setUserAgentString(ua + " ToolNamiApp/1.1.0");
         }
 
         CookieManager.getInstance().setAcceptCookie(true);
@@ -459,7 +472,7 @@ public class MainActivity extends Activity {
                 if (isNetworkAvailable()) {
                     isShowingOffline = false;
                     webView.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
-                    webView.loadUrl(DEFAULT_URL);
+                    webView.loadUrl(defaultUrl);
                 } else {
                     Toast.makeText(MainActivity.this, "Still offline. Check your connection.", Toast.LENGTH_SHORT).show();
                 }
