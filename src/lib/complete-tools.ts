@@ -3691,6 +3691,61 @@ export const COMPLETE_TOOLS: CompleteTool[] = [
     seoDescription:
       "Automate your entire YouTube channel with Xphantor Studio: Google Drive to YouTube auto-posting, AI titles & descriptions, bulk SEO tags, AI comment replies, and upload queue tracking.",
   },
+  {
+    id: 103,
+    slug: "youtube-ffmpeg-converter",
+    to: "/tools/youtube-ffmpeg-converter",
+    title: "YouTube FFmpeg Converter",
+    category: "utility",
+    categoryLabel: "Video & FFmpeg Tools",
+    summary:
+      "Preview & grab HD thumbnails from YouTube links, generate real yt-dlp + FFmpeg download/convert scripts for Android Termux & PC, and extract frames from local videos.",
+    technicalDescription:
+      "A privacy-first YouTube & FFmpeg Video Converter Studio built for creators, mobile Termux users, and desktop workflows. Paste any YouTube video or Shorts link to extract the Video ID, preview and download HD/HQ thumbnails, choose MP4/WebM/MKV/MP3/M4A/WAV/GIF formats with optional trim points, and copy or download ready-to-run yt-dlp + FFmpeg scripts. Includes a local video player with instant PNG frame capture and compression command builder.",
+    howToSteps: [
+      "Paste any YouTube video or Shorts URL (or switch to Local Video Studio for files already on your device).",
+      "Preview and download the HD thumbnail, then choose MP4, WebM, MKV, MP3, M4A, WAV, or GIF along with resolution/bitrate and optional trim times.",
+      "Pick Android (Termux), Windows, or macOS/Linux and copy the generated yt-dlp + FFmpeg command or download the ready .sh/.bat script.",
+      "Run the command on your own device for videos you own or have permission to save — zero remote server uploads.",
+    ],
+    faqs: [
+      {
+        q: "Can a browser directly download YouTube videos without FFmpeg/yt-dlp?",
+        a: "No. Browsers block cross-origin YouTube stream downloads (CORS) and YouTube Terms of Service restrict unauthorized downloading. This tool gives you instant HD thumbnail downloads plus verified yt-dlp + FFmpeg commands to convert videos you own or have permission to save.",
+      },
+      {
+        q: "Does this work on Android phones?",
+        a: "Yes! Select Android (Termux) to get a one-tap setup and download command that saves converted MP4/MP3 files directly into Downloads/ToolNami on your phone.",
+      },
+      {
+        q: "Can I convert or extract frames from videos already on my phone or PC?",
+        a: "Yes. Open the Local Video Studio tab to load any video file privately in your browser, grab HD PNG frames instantly, and generate exact FFmpeg compress/trim/audio commands.",
+      },
+      {
+        q: "Which output formats are supported?",
+        a: "MP4 (H.264), WebM (VP9), MKV, MP3 (128–320 kbps), M4A, WAV (lossless), and Animated GIF, with optional subtitle and cover-thumbnail embedding.",
+      },
+    ],
+    badge: { label: "Trending", icon: "🔥", tone: "trending" },
+    image: "/assets/tools/youtube-ffmpeg-converter.png",
+    baseUses: 38400,
+    isFeatured: true,
+    keywords: [
+      "youtube ffmpeg converter",
+      "youtube to mp4 ffmpeg",
+      "youtube to mp3 command generator",
+      "yt-dlp ffmpeg builder",
+      "termux youtube downloader script",
+      "youtube thumbnail downloader hd",
+      "video to mp3 ffmpeg",
+      "video to gif ffmpeg",
+      "trim youtube video ffmpeg",
+      "local video frame extractor",
+    ],
+    seoTitle: "YouTube FFmpeg Converter & Script Studio — MP4, MP3, GIF | ToolNami",
+    seoDescription:
+      "Free YouTube FFmpeg Video Converter & yt-dlp script builder. Grab HD thumbnails, build MP4/MP3/WebM/GIF conversion commands for Termux & PC, and capture local video frames.",
+  },
 ];
 
 // Enrich keywords for every tool and build quick lookup map

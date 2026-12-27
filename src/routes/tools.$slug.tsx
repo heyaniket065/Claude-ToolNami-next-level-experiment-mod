@@ -43,6 +43,7 @@ import { ImageSizeReducerTool } from "@/components/tools/image-size-reducer-tool
 import { AiImageGeneratorTool } from "@/components/tools/ai-image-generator-tool";
 import { AutoCastifyTool } from "@/components/tools/autocastify-tool";
 import { XphantorStudioTool } from "@/components/tools/xphantor-studio-tool";
+import { YouTubeFfmpegTool } from "@/components/tools/youtube-ffmpeg-tool";
 import {
   PdfRotateTool,
   PdfSplitTool,
@@ -433,6 +434,8 @@ function InteractiveToolWorkspace({ tool }: { tool: CompleteTool }) {
       return <MetaTagGeneratorTool />;
     case "ai-image-generator":
       return <AiImageGeneratorTool />;
+    case "youtube-ffmpeg-converter":
+      return <YouTubeFfmpegTool />;
     case "xphantor-studio":
     case "xphantor":
     case "xphantor-ai":

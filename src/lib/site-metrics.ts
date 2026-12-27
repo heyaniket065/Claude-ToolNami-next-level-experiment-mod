@@ -24,6 +24,7 @@ const NEW_SLUGS = new Set([
 ]);
 
 const TRENDING_SLUGS = new Set([
+  "youtube-ffmpeg-converter",
   "pdf-compressor",
   "pdf-merge",
   "qr-code-generator",

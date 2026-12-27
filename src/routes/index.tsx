@@ -105,12 +105,17 @@ function Home() {
   const heroBento = bentoTools[0];
   const sideBento = bentoTools.slice(1, 5);
 
-  // Trending horizontal row: distinct set of popular tools
+  // Trending horizontal row: highlight new Trending YouTube FFmpeg Converter first
   const trendingTools = useMemo(() => {
     const flagshipSlugs = new Set(bentoTools.map((b) => b.slug));
-    return COMPLETE_TOOLS.filter((tool) => !tool.isUnavailable && !flagshipSlugs.has(tool.slug))
-      .slice(0, 10)
-      .map(completeToTool);
+    const pinnedFirst = COMPLETE_TOOLS.find((tool) => tool.slug === "youtube-ffmpeg-converter");
+    const rest = COMPLETE_TOOLS.filter(
+      (tool) =>
+        !tool.isUnavailable &&
+        !flagshipSlugs.has(tool.slug) &&
+        tool.slug !== "youtube-ffmpeg-converter",
+    ).slice(0, pinnedFirst ? 9 : 10);
+    return (pinnedFirst ? [pinnedFirst, ...rest] : rest).map(completeToTool);
   }, [bentoTools]);
 
   // 4 playable games preview

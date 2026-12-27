@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/i18n";
 import { TOTAL_TOOLS_COUNT, getPopularBentoTools, toWebpAsset } from "@/lib/site-metrics";
 
 const QUICK_TOOL_LINKS = [
+  { label: "YouTube FFmpeg", slug: "youtube-ffmpeg-converter" },
   { label: "PDF Compress", slug: "pdf-compressor" },
   { label: "Image Compress", slug: "image-compressor" },
   { label: "QR Code", slug: "qr-code-generator" },
