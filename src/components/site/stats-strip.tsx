@@ -104,26 +104,30 @@ export function StatsStrip() {
 
   return (
     <section
-      aria-label="Platform highlights"
-      className="mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6 lg:mt-[120px]"
+      aria-label={t.common.platformHighlights}
+      className="mx-auto mt-3.5 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-[120px]"
     >
       <div
         ref={containerRef}
         data-testid="stats-strip"
-        className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-4"
       >
         {items.map(({ key, Icon, value, label }) => (
           <div
             key={key}
-            className="card-ocean flex flex-col items-center justify-center gap-2 p-6 text-center sm:p-7"
+            className="card-ocean flex flex-row items-center justify-start gap-2.5 px-3 py-2.5 text-left sm:flex-col sm:justify-center sm:gap-2 sm:p-7 sm:text-center"
           >
-            <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-              <Icon className="size-5" aria-hidden="true" />
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:size-11 sm:rounded-2xl">
+              <Icon className="size-4 sm:size-5" aria-hidden="true" />
             </span>
-            <p className="font-display text-2xl font-bold tracking-tight text-foreground tabular-nums sm:text-4xl">
-              {value}
-            </p>
-            <p className="text-sm font-medium text-muted-foreground sm:text-base">{label}</p>
+            <div className="min-w-0">
+              <p className="font-display text-base leading-tight font-bold tracking-tight text-foreground tabular-nums sm:text-4xl">
+                {value}
+              </p>
+              <p className="truncate text-[11px] leading-tight font-medium text-muted-foreground sm:text-base">
+                {label}
+              </p>
+            </div>
           </div>
         ))}
       </div>

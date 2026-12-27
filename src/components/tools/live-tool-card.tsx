@@ -71,7 +71,7 @@ export function LiveToolCard({
           >
             {tool.title}
           </h3>
-          <p className="line-clamp-1 text-base text-muted-foreground">{tool.description}</p>
+          <p className="line-clamp-2 text-base text-muted-foreground">{tool.description}</p>
         </div>
       </Link>
 
@@ -82,9 +82,10 @@ export function LiveToolCard({
           e.stopPropagation();
           void toggleToolSaved(tool.slug, tool.title);
         }}
-        aria-label={
-          saved ? `Remove ${tool.title} from favorites` : `Save ${tool.title} to favorites`
-        }
+        aria-label={(saved ? t.common.removeFromFavorites : t.common.saveToFavorites).replace(
+          "{title}",
+          tool.title,
+        )}
         aria-pressed={saved}
         className={`absolute top-2 right-2 z-20 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border transition-transform duration-150 active:scale-90 cursor-pointer ${
           saved

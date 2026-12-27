@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { CategoryIcon, ToolCard, ToolCardSkeleton } from "@/components/site/tool-card";
 import { Reveal } from "@/components/site/reveal";
 import { LiveToolCard } from "@/components/tools/live-tool-card";
+import { useLanguage } from "@/lib/i18n";
 import { matchLiveTools } from "@/lib/phase1-tools";
 import { TOTAL_TOOLS_COUNT, toWebpAsset } from "@/lib/site-metrics";
 import {
@@ -108,6 +109,7 @@ function ToolsPage() {
   const [onlySaved, setOnlySaved] = useState(Boolean(saved));
 
   const { savedSlugs, isToolSaved, toggleToolSaved } = useRecentAndSavedTools();
+  const { t } = useLanguage();
 
   useEffect(() => {
     setTerm(q ?? "");
@@ -153,15 +155,11 @@ function ToolsPage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary">
-              <LayoutGrid className="size-3.5" /> Complete Tool Directory (
-              {CATEGORY_TOOL_COUNTS.all} Tools)
+              <LayoutGrid className="size-3.5" aria-hidden="true" /> {t.directory.badge}
             </span>
-            <h1 className="mt-5 text-3xl font-bold sm:text-5xl">
-              Every ToolNami tool in one place
-            </h1>
+            <h1 className="mt-5 text-3xl font-bold sm:text-5xl">{t.directory.title}</h1>
             <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Search by keyword, filter by category, sort by popularity, or switch between 3D Grid
-              and Compact List views.
+              {t.directory.subtitle}
             </p>
           </Reveal>
 
@@ -176,14 +174,14 @@ function ToolsPage() {
               className="mt-8 flex max-w-2xl items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-soft focus-within:border-primary/40 focus-within:shadow-lift"
             >
               <label htmlFor="directory-search-input" className="sr-only">
-                Search tools by name or description
+                {t.directory.searchPlaceholder}
               </label>
               <Search className="ml-2 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
               <input
                 id="directory-search-input"
                 value={term}
                 onChange={(e) => setTerm(e.target.value)}
-                placeholder={`Search ${TOTAL_TOOLS_COUNT} tools by name, format, or keyword…`}
+                placeholder={t.directory.searchPlaceholder}
                 className="min-h-[44px] w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />
               {term ? (
@@ -193,18 +191,18 @@ function ToolsPage() {
                     setTerm("");
                     setSearch({ q: undefined });
                   }}
-                  aria-label="Clear search"
-                  className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted"
+                  aria-label={t.common.clearSearch}
+                  className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted cursor-pointer"
                 >
-                  <X className="size-4" />
+                  <X className="size-4" aria-hidden="true" />
                 </button>
               ) : null}
               <button
                 type="submit"
-                aria-label="Submit search"
-                className="inline-flex h-11 shrink-0 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95"
+                aria-label={t.directory.searchButton}
+                className="inline-flex h-11 shrink-0 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95 cursor-pointer"
               >
-                Search
+                {t.directory.searchButton}
               </button>
             </form>
           </Reveal>
@@ -217,11 +215,13 @@ function ToolsPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold text-accent-foreground">
-                  <Zap className="size-3" /> Flagship Studio
+                  <Zap className="size-3" aria-hidden="true" /> {t.directory.flagshipBadge}
                 </span>
-                <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Featured Live Tools</h2>
+                <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
+                  {t.directory.featuredLiveTitle}
+                </h2>
                 <p className="mt-2 max-w-md text-sm text-muted-foreground sm:text-base">
-                  High-demand utilities that run 100% locally in your browser.
+                  {t.directory.featuredLiveSubtitle}
                 </p>
               </div>
             </div>
@@ -252,7 +252,7 @@ function ToolsPage() {
                 : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
             }`}
           >
-            <span>All tools</span>
+            <span>{t.directory.allTools}</span>
             <span className="text-xs opacity-75">({CATEGORY_TOOL_COUNTS.all})</span>
           </button>
 
@@ -270,7 +270,7 @@ function ToolsPage() {
             }`}
           >
             <Heart className={`size-3.5 ${onlySaved ? "fill-white" : ""}`} />
-            <span>Saved</span>
+            <span>{t.directory.saved}</span>
             <span className="text-xs opacity-80">({savedSlugs.length})</span>
           </button>
 
@@ -290,7 +290,7 @@ function ToolsPage() {
               }`}
             >
               <CategoryIcon name={c.icon} className="size-4" />
-              <span>{c.name}</span>
+              <span>{t.categories[c.id] || c.name}</span>
               <span className="text-xs opacity-75">({CATEGORY_TOOL_COUNTS[c.id] || 0})</span>
             </button>
           ))}
@@ -300,26 +300,33 @@ function ToolsPage() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
           <p className="text-sm text-muted-foreground" aria-live="polite">
             {isPending
-              ? "Loading tools…"
-              : `Showing ${total} tool${total === 1 ? "" : "s"}${q ? ` for “${q}”` : ""}${
-                  activeCategory ? ` in ${activeCategory.name}` : ""
-                }${onlySaved ? " in Saved Bookmarks" : ""}`}
+              ? t.directory.loading
+              : `${t.directory.showingCount.replace("{count}", String(total))}${
+                  q ? ` ${t.directory.forQuery.replace("{query}", q)}` : ""
+                }${
+                  activeCategory
+                    ? ` ${t.directory.inCategory.replace(
+                        "{category}",
+                        t.categories[activeCategory.id] || activeCategory.name,
+                      )}`
+                    : ""
+                }${onlySaved ? ` ${t.directory.inSaved}` : ""}`}
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Sort Select */}
             <div className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
               <ArrowUpDown className="size-3.5 text-primary" />
-              <span>Sort:</span>
+              <span>{t.directory.sortLabel}</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as ToolSortOption)}
-                aria-label="Sort tools"
+                aria-label={t.directory.sortLabel}
                 className="bg-transparent font-semibold text-foreground outline-none cursor-pointer"
               >
-                <option value="featured">Featured First</option>
-                <option value="popular">Most Popular</option>
-                <option value="az">Alphabetical (A–Z)</option>
+                <option value="featured">{t.directory.sortFeatured}</option>
+                <option value="popular">{t.directory.sortPopular}</option>
+                <option value="az">{t.directory.sortAz}</option>
               </select>
             </div>
 
@@ -338,7 +345,7 @@ function ToolsPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <LayoutGrid className="size-3.5" /> Grid
+                <LayoutGrid className="size-3.5" /> {t.directory.grid}
               </button>
               <button
                 type="button"
@@ -349,7 +356,7 @@ function ToolsPage() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <List className="size-3.5" /> List
+                <List className="size-3.5" /> {t.directory.list}
               </button>
             </div>
           </div>
@@ -357,10 +364,8 @@ function ToolsPage() {
 
         {isError ? (
           <div className="mt-10 rounded-2xl border border-destructive/30 bg-destructive/5 p-10 text-center">
-            <h2 className="text-lg font-semibold">We couldn't load the tools</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Please check your connection and refresh the page.
-            </p>
+            <h2 className="text-lg font-semibold">{t.directory.loadErrorTitle}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">{t.directory.loadErrorBody}</p>
           </div>
         ) : isPending ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -374,12 +379,10 @@ function ToolsPage() {
               <SearchX className="size-6" />
             </span>
             <h2 className="mt-5 text-lg font-semibold">
-              {onlySaved ? "No saved bookmarks yet" : "No tools matched your search"}
+              {onlySaved ? t.directory.noSavedTitle : t.directory.noMatchTitle}
             </h2>
             <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-              {onlySaved
-                ? "Click the heart icon on any tool card to bookmark your favorite utilities for instant access."
-                : "Try a different keyword or clear the filters to browse the full directory."}
+              {onlySaved ? t.directory.noSavedBody : t.directory.noMatchBody}
             </p>
             <button
               type="button"
@@ -390,7 +393,7 @@ function ToolsPage() {
               }}
               className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95 cursor-pointer"
             >
-              Reset filters
+              {t.directory.resetFilters}
             </button>
           </div>
         ) : viewMode === "grid" ? (
@@ -432,11 +435,11 @@ function ToolsPage() {
                         </h3>
                         {cat && (
                           <span className="text-xs font-medium text-muted-foreground">
-                            · {cat.name}
+                            · {t.categories[cat.id] || cat.name}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
+                      <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                         {tool.description}
                       </p>
                     </div>
@@ -446,7 +449,10 @@ function ToolsPage() {
                     <button
                       type="button"
                       onClick={() => void toggleToolSaved(tool.slug, tool.title)}
-                      aria-label={saved ? "Remove from saved" : "Save tool"}
+                      aria-label={(saved
+                        ? t.common.removeFromFavorites
+                        : t.common.saveToFavorites
+                      ).replace("{title}", tool.title)}
                       className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition-colors cursor-pointer ${
                         saved
                           ? "border-rose-500/40 bg-rose-500/15 text-rose-500"
@@ -459,7 +465,7 @@ function ToolsPage() {
                       to={`/tools/${tool.slug}`}
                       className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110"
                     >
-                      Open Tool <ArrowUpRight className="size-3.5" />
+                      {t.directory.openTool} <ArrowUpRight className="size-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -486,6 +492,7 @@ function pageNumbers(page: number, totalPages: number): (number | "gap")[] {
 }
 
 function Pagination({ page, totalPages }: { page: number; totalPages: number }) {
+  const { t } = useLanguage();
   const base =
     "inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-xl border px-3 text-sm font-medium transition-all";
 
@@ -499,7 +506,7 @@ function Pagination({ page, totalPages }: { page: number; totalPages: number }) 
         aria-disabled={page === 1}
         className={`${base} border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary aria-disabled:pointer-events-none aria-disabled:opacity-40`}
       >
-        <ChevronLeft className="size-4" /> Previous
+        <ChevronLeft className="size-4" /> {t.directory.previous}
       </Link>
 
       {pageNumbers(page, totalPages).map((p, i) =>
@@ -533,7 +540,7 @@ function Pagination({ page, totalPages }: { page: number; totalPages: number }) 
         aria-disabled={page === totalPages}
         className={`${base} border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary aria-disabled:pointer-events-none aria-disabled:opacity-40`}
       >
-        Next <ChevronRight className="size-4" />
+        {t.directory.next} <ChevronRight className="size-4" />
       </Link>
     </nav>
   );

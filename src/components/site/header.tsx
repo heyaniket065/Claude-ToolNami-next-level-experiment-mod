@@ -10,7 +10,6 @@ import { ScrollProgressBar } from "./scroll-progress-and-top";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 import { useLanguage } from "@/lib/i18n";
-import { TOTAL_TOOLS_COUNT } from "@/lib/site-metrics";
 import { CATEGORY_TOOL_COUNTS, DEFAULT_CATEGORIES } from "@/lib/tools-data";
 
 export function Header() {
@@ -163,7 +162,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-soft transition-transform duration-150 active:scale-[0.98]"
               >
-                {t.hero.exploreCta} ({TOTAL_TOOLS_COUNT})
+                {t.hero.exploreCta}
               </Link>
             </div>
           </nav>

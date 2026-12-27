@@ -91,3 +91,22 @@ test("all languages include Your Favorites heading and 3-step Welcome Tour", () 
     }
   }
 });
+
+test("Marathi and Hindi translate core site sections and do not leave English stubs", () => {
+  for (const code of ["mr", "hi"] as const) {
+    const t = getTranslations(code);
+    assert.notEqual(t.nav.signIn, "Sign in");
+    assert.notEqual(t.stats.noUploadValue, "No Upload");
+    assert.notEqual(t.sections.playAllGames, `Play All ${TOTAL_GAMES_COUNT} Games`);
+    assert.notEqual(t.sections.privacy, "Privacy");
+    assert.notEqual(t.sections.terms, "Terms");
+    assert.notEqual(t.why.fastTitle, "Fast");
+    assert.notEqual(t.why.privateTitle, "Private");
+    assert.notEqual(t.why.freeTitle, "Free");
+    assert.notEqual(t.why.noSignupTitle, "No Signup");
+    assert.notEqual(t.userMenu.signIn, "Sign in");
+    assert.notEqual(t.searchPalette.quickActions, "Quick Actions");
+    assert.notEqual(t.directory.title, "Every ToolNami tool in one place");
+    assert.notEqual(t.gamesPage.bestScores, "Your Best Scores");
+  }
+});

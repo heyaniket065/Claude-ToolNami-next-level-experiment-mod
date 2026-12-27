@@ -52,15 +52,15 @@ export function OceanWaveHero() {
   };
 
   return (
-    <section className="surface-hero relative z-20 flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center overflow-x-clip border-b border-border/70">
+    <section className="surface-hero relative z-20 flex w-full flex-col justify-center overflow-x-clip border-b border-border/70 sm:min-h-[calc(100svh-4rem)]">
       {/* Decorative Background Layer (clipped independently so search dropdown never clips) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft Glowing Yellow Sun */}
-        <div className="hero-sun-halo absolute -top-28 -right-20 size-72 rounded-full sm:-top-24 sm:right-[2%] sm:size-96 lg:right-[6%] lg:size-[28rem]" />
-        <div className="absolute -top-6 -right-6 size-24 rounded-full bg-accent/80 shadow-[0_0_64px_color-mix(in_oklab,var(--accent)_55%,transparent)] dark:bg-accent/65 sm:top-8 sm:right-[10%] sm:size-28 lg:top-12 lg:right-[15%] lg:size-32" />
+        {/* Soft Glowing Yellow Sun cleanly above the headline */}
+        <div className="hero-sun-halo absolute -top-10 left-1/2 size-36 -translate-x-1/2 rounded-full sm:-top-10 sm:size-64 lg:-top-12 lg:size-80" />
+        <div className="absolute top-2.5 left-1/2 size-11 -translate-x-1/2 rounded-full bg-accent/85 shadow-[0_0_52px_color-mix(in_oklab,var(--accent)_60%,transparent)] dark:bg-accent/70 sm:top-8 sm:size-24 lg:top-10 lg:size-28" />
 
         {/* Three Slowly Moving Blue SVG Waves (20s CSS loop) */}
-        <div className="absolute right-0 bottom-0 left-0 h-40 overflow-hidden sm:h-52 lg:h-60">
+        <div className="absolute right-0 bottom-0 left-0 h-16 overflow-hidden sm:h-52 lg:h-60">
           {/* Wave 1 — Back */}
           <svg
             viewBox="0 0 1440 240"
@@ -98,22 +98,25 @@ export function OceanWaveHero() {
       </div>
 
       {/* Main Centered Hero Content */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-20">
-        <p className="text-sm font-semibold tracking-wide text-primary sm:text-base">
+      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 pt-[62px] pb-5 text-center sm:px-6 sm:pt-36 sm:pb-20 lg:pt-40">
+        <p className="text-xs font-semibold tracking-wide text-primary sm:text-base">
           {t.hero.eyebrow}
         </p>
 
-        <h1 className="mx-auto mt-4 max-w-4xl text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+        <h1 className="mx-auto mt-1.5 max-w-4xl text-[30px] leading-[1.06] font-bold tracking-tight text-foreground sm:mt-4 sm:text-6xl lg:text-7xl">
           {t.hero.titleStart}
           <span className="text-gradient-brand">{t.hero.titleHighlight}</span>
         </h1>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="mx-auto mt-2 max-w-2xl text-[13px] leading-snug text-muted-foreground sm:mt-5 sm:text-lg sm:leading-relaxed">
           {t.hero.subtitle}
         </p>
 
         {/* Frosted White Glass Search Bar with Blue Focus Glow & Suggestions Dropdown */}
-        <div ref={searchBoxRef} className="relative mx-auto mt-9 w-full max-w-2xl text-left">
+        <div
+          ref={searchBoxRef}
+          className="relative mx-auto mt-3.5 w-full max-w-2xl text-left sm:mt-9"
+        >
           <form
             onSubmit={handleSearch}
             role="search"
@@ -223,7 +226,7 @@ export function OceanWaveHero() {
                 </ul>
               ) : (
                 <p className="px-3 py-4 text-center text-base text-muted-foreground">
-                  No matching tools found.
+                  {t.common.noMatches}
                 </p>
               )}
               <div className="mt-1 border-t border-border/60 pt-1">
@@ -247,12 +250,12 @@ export function OceanWaveHero() {
         </div>
 
         {/* Primary Action Row: Single Yellow Main Button + Ocean Glass Secondary */}
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-3 flex flex-col items-center justify-center gap-2 sm:mt-9 sm:flex-row sm:gap-3">
           <Link
             to="/tools"
             search={{ page: 1 }}
             data-testid="primary-yellow-cta"
-            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-accent-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:w-auto whitespace-nowrap"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-semibold text-accent-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:min-h-[50px] sm:w-auto sm:text-base whitespace-nowrap"
           >
             <span>{t.hero.exploreCta}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -261,7 +264,7 @@ export function OceanWaveHero() {
             type="button"
             onClick={handleSurpriseMe}
             data-testid="surprise-me-btn"
-            className="ocean-glass inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-border px-7 text-base font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary active:scale-[0.98] sm:w-auto cursor-pointer whitespace-nowrap"
+            className="ocean-glass inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-border px-7 text-sm font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary active:scale-[0.98] sm:min-h-[50px] sm:w-auto sm:text-base cursor-pointer whitespace-nowrap"
           >
             <Shuffle className="size-4 text-primary" aria-hidden="true" />
             <span>{t.hero.surpriseMe}</span>

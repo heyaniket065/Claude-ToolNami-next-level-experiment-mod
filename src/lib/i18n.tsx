@@ -116,6 +116,107 @@ export type Translations = {
     done: string;
     steps: { title: string; body: string }[];
   };
+  common: {
+    platformHighlights: string;
+    noMatches: string;
+    clearSearch: string;
+    saveToFavorites: string;
+    removeFromFavorites: string;
+    close: string;
+    open: string;
+    play: string;
+  };
+  userMenu: {
+    signIn: string;
+    accountMenu: string;
+    dashboard: string;
+    savedFavorites: string;
+    accountSettings: string;
+    logOut: string;
+  };
+  searchPalette: {
+    title: string;
+    placeholder: string;
+    quickActions: string;
+    gamesAction: string;
+    supportAction: string;
+    themeAction: string;
+    surpriseAction: string;
+    savedBookmarks: string;
+    recentlyUsed: string;
+    arcadeGames: string;
+    matchingResults: string;
+    popularTools: string;
+    keyboardHint: string;
+    noDirectMatches: string;
+    noMatchHint: string;
+    browseDirectory: string;
+    openArcade: string;
+    viewAllTools: string;
+    gameTag: string;
+    catLabels: Record<string, string>;
+  };
+  directory: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    searchButton: string;
+    flagshipBadge: string;
+    featuredLiveTitle: string;
+    featuredLiveSubtitle: string;
+    allTools: string;
+    saved: string;
+    loading: string;
+    showingCount: string;
+    inCategory: string;
+    inSaved: string;
+    forQuery: string;
+    sortLabel: string;
+    sortFeatured: string;
+    sortPopular: string;
+    sortAz: string;
+    grid: string;
+    list: string;
+    loadErrorTitle: string;
+    loadErrorBody: string;
+    noSavedTitle: string;
+    noSavedBody: string;
+    noMatchTitle: string;
+    noMatchBody: string;
+    resetFilters: string;
+    openTool: string;
+    previous: string;
+    next: string;
+  };
+  gamesPage: {
+    badge: string;
+    titleStart: string;
+    titleHighlight: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    soundOn: string;
+    soundOff: string;
+    bestScores: string;
+    winsLabel: string;
+    matchesLabel: string;
+    firstMatchHint: string;
+    playChess: string;
+    recentlyPlayed: string;
+    quickResume: string;
+    resume: string;
+    allGamesBadge: string;
+    sectionTitle: string;
+    showingPlayable: string;
+    noGamesMatch: string;
+    comingNextTitle: string;
+    comingNextSubtitle: string;
+    queuedLabel: string;
+    batchLabel: string;
+    winsScore: string;
+    scoreLabel: string;
+    catLabels: Record<string, string>;
+  };
 };
 
 export const TRANSLATIONS: Record<AppLanguage, Translations> = {
@@ -251,6 +352,129 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         },
       ],
     },
+    common: {
+      platformHighlights: "Platform highlights",
+      noMatches: "No matching tools found.",
+      clearSearch: "Clear search",
+      saveToFavorites: "Save {title} to favorites",
+      removeFromFavorites: "Remove {title} from favorites",
+      close: "Close",
+      open: "Open",
+      play: "Play",
+    },
+    userMenu: {
+      signIn: "Sign in",
+      accountMenu: "Account menu",
+      dashboard: "Dashboard",
+      savedFavorites: "Saved favorites",
+      accountSettings: "Account settings",
+      logOut: "Log out",
+    },
+    searchPalette: {
+      title: "ToolNami Universal Command Palette",
+      placeholder: `Search ${TOTAL_TOOLS_COUNT} tools & ${TOTAL_GAMES_COUNT} games...`,
+      quickActions: "Quick Actions",
+      gamesAction: `${TOTAL_GAMES_COUNT} Games`,
+      supportAction: "Support UPI",
+      themeAction: "Theme",
+      surpriseAction: "Surprise Me",
+      savedBookmarks: "Saved Bookmarks",
+      recentlyUsed: "Recently Used",
+      arcadeGames: "Arcade Games",
+      matchingResults: "Matching Results",
+      popularTools: "Popular Tools",
+      keyboardHint: "↑↓ and Enter",
+      noDirectMatches: "No direct matches for “{query}”",
+      noMatchHint: "Try searching PDF, PNG, JSON, Chess, Sudoku, or browse the full directory.",
+      browseDirectory: "Browse Directory",
+      openArcade: `Open ${TOTAL_GAMES_COUNT}-Game Arcade`,
+      viewAllTools: `View all ${TOTAL_TOOLS_COUNT} tools`,
+      gameTag: "Game",
+      catLabels: {
+        all: "All",
+        games: `Games (${TOTAL_GAMES_COUNT})`,
+        pdf: "PDF",
+        image: "Image",
+        developer: "Dev",
+        calculator: "Calc",
+        text: "Text",
+        seo: "SEO",
+        ai: "AI",
+        utility: "Utility",
+      },
+    },
+    directory: {
+      badge: `Complete Tool Directory (${TOTAL_TOOLS_COUNT} Tools)`,
+      title: "Every ToolNami tool in one place",
+      subtitle:
+        "Search by keyword, filter by category, sort by popularity, or switch between 3D Grid and Compact List views.",
+      searchPlaceholder: `Search ${TOTAL_TOOLS_COUNT} tools by name, format, or keyword…`,
+      searchButton: "Search",
+      flagshipBadge: "Flagship Studio",
+      featuredLiveTitle: "Featured Live Tools",
+      featuredLiveSubtitle: "High-demand utilities that run 100% locally in your browser.",
+      allTools: "All tools",
+      saved: "Saved",
+      loading: "Loading tools…",
+      showingCount: "Showing {count} tools",
+      inCategory: "in {category}",
+      inSaved: "in Saved Bookmarks",
+      forQuery: "for “{query}”",
+      sortLabel: "Sort:",
+      sortFeatured: "Featured First",
+      sortPopular: "Most Popular",
+      sortAz: "Alphabetical (A–Z)",
+      grid: "Grid",
+      list: "List",
+      loadErrorTitle: "We couldn't load the tools",
+      loadErrorBody: "Please check your connection and refresh the page.",
+      noSavedTitle: "No saved bookmarks yet",
+      noSavedBody:
+        "Click the heart icon on any tool card to bookmark your favorite utilities for instant access.",
+      noMatchTitle: "No tools matched your search",
+      noMatchBody: "Try a different keyword or clear the filters to browse the full directory.",
+      resetFilters: "Reset filters",
+      openTool: "Open Tool",
+      previous: "Previous",
+      next: "Next",
+    },
+    gamesPage: {
+      badge: `ToolNami Arcade · ${TOTAL_GAMES_COUNT} Games Hub`,
+      titleStart: "Instant browser games, ",
+      titleHighlight: "built for quick breaks",
+      subtitle:
+        "Crisp strategy boards, physics arcade classics, and daily brain puzzles — all running locally in your browser with saved high scores and mobile touch controls.",
+      searchPlaceholder: `Search ${TOTAL_GAMES_COUNT} games (Sudoku, Minesweeper, Chess, Snake, Math...)`,
+      soundOn: "Sound On",
+      soundOff: "Sound Off",
+      bestScores: "Your Best Scores",
+      winsLabel: "wins",
+      matchesLabel: "matches",
+      firstMatchHint: "Finish your first match to pin your LocalStorage records here.",
+      playChess: "Play Chess →",
+      recentlyPlayed: "Recently Played",
+      quickResume: "Quick resume",
+      resume: "Resume",
+      allGamesBadge: `All ${TOTAL_GAMES_COUNT} Games · Complete Arcade`,
+      sectionTitle: "Board, Arcade, Puzzle & Reflex Classics",
+      showingPlayable: "Showing {count} playable games",
+      noGamesMatch:
+        "No playable games match that filter yet. Try switching back to All or clearing search.",
+      comingNextTitle: "Coming Next · Batch 3",
+      comingNextSubtitle:
+        "8 more Strategy, Puzzle & Reflex games queued up — tap any card to preview rules and save to your watchlist.",
+      queuedLabel: "{count} queued",
+      batchLabel: "Batch {batch}",
+      winsScore: "Wins",
+      scoreLabel: "Score",
+      catLabels: {
+        all: "All Games",
+        board: "Board & Strategy",
+        arcade: "Arcade",
+        puzzle: "Puzzle",
+        reflex: "Word & Reflex",
+      },
+    },
   },
   mr: {
     nav: {
@@ -267,7 +491,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       language: "भाषा",
       menu: "मेनू उघडा",
       closeMenu: "मेनू बंद करा",
-      signIn: "Sign in",
+      signIn: "साइन इन",
     },
     hero: {
       eyebrow: `${TOTAL_TOOLS_COUNT} मोफत टूल्स · तुमच्या ब्राउझरमध्ये सुरक्षित`,
@@ -283,7 +507,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       toolsLabel: "मोफत टूल्स",
       gamesLabel: "ब्राउझर गेम्स",
       freeLabel: "पूर्ण मोफत",
-      noUploadValue: "No Upload",
+      noUploadValue: "अपलोड नाही",
       noUploadLabel: "स्थानिक ब्राउझरमध्ये",
     },
     sections: {
@@ -291,7 +515,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       savedTitle: "तुमची आवडती टूल्स",
       clear: "साफ करा",
       manageAll: "सर्व पहा",
-      popularTitle: "Flagship टूल्स",
+      popularTitle: "प्रमुख टूल्स",
       popularSubtitle: "Xphantor Studio सह आमची निवडक प्रमुख टूल्स.",
       viewAllTools: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स पहा`,
       allToolsDir: `${TOTAL_TOOLS_COUNT} टूल्स`,
@@ -305,7 +529,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       arcadeTitle: "गेम्स",
       arcadeSubtitle: "डाऊनलोडशिवाय झटपट खेळा आणि तुमचा हाय स्कोर सेव्ह करा.",
       openArcade: "गेम्स खेळा",
-      playAllGames: `Play All ${TOTAL_GAMES_COUNT} Games`,
+      playAllGames: `सर्व ${TOTAL_GAMES_COUNT} गेम्स खेळा`,
       whyTitle: "ToolNami का?",
       whySubtitle: "वेगवान, सुरक्षित आणि त्रासमुक्त अनुभवासाठी बनवलेलं.",
       trustTitle: "वेगवान, शांत आणि पूर्णपणे सुरक्षित",
@@ -313,7 +537,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       calmBannerBody: `कोणत्याही पॉप-अप किंवा फसव्या जाहिराती नाहीत — ${TOTAL_TOOLS_COUNT} टूल्स आणि ${TOTAL_GAMES_COUNT} गेम्स पूर्ण मोफत.`,
       calmBannerCta: "UPI ने सपोर्ट करा",
       ctaTitle: "तुम्हाला हवं असलेलं प्रत्येक टूल एका टॅपवर",
-      ctaBody: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स वापरा किंवा ToolNami तुमच्या फोनवर ॲपसारखं install करा.`,
+      ctaBody: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स वापरा किंवा ToolNami तुमच्या फोनवर ॲपसारखं इन्स्टॉल करा.`,
       newsletterPlaceholder: "tumcha@email.com",
       newsletterButton: "जोडा",
       footerSuites: "टूल कॅटेगरी",
@@ -323,17 +547,17 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       footerDisclaimerBody:
         "मुख्य PDF, इमेज, टेक्स्ट आणि डेव्हलपर टूल्स तुमच्या ब्राउझरमध्येच चालतात. कॅल्क्युलेटर फक्त माहितीसाठी आहेत.",
       footerTagline: "वेगवान, स्वच्छ आणि सुरक्षित ऑनलाइन टूल्स.",
-      privacy: "Privacy",
-      terms: "Terms",
+      privacy: "गोपनीयता",
+      terms: "अटी",
     },
     why: {
-      fastTitle: "Fast",
+      fastTitle: "वेगवान",
       fastBody: "कोणत्याही रांगेशिवाय थेट ब्राउझरमध्ये झटपट निकाल.",
-      privateTitle: "Private",
+      privateTitle: "खाजगी",
       privateBody: "तुमच्या फाइल्स तुमच्याच डिव्हाइसवर राहतात — कुठेही अपलोड होत नाहीत.",
-      freeTitle: "Free",
+      freeTitle: "मोफत",
       freeBody: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स आणि ${TOTAL_GAMES_COUNT} गेम्स १००% मोफत.`,
-      noSignupTitle: "No Signup",
+      noSignupTitle: "नोंदणी नाही",
       noSignupBody: "खातं न उघडता कोणतंही टूल किंवा गेम लगेच वापरा.",
     },
     badges: {
@@ -344,20 +568,20 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     categories: {
       all: "सर्व",
       pdf: "PDF",
-      image: "Image",
-      text: "Text",
-      developer: "Developer",
+      image: "फोटो",
+      text: "मजकूर",
+      developer: "डेव्हलपर",
       seo: "SEO",
-      calculator: "Calculators",
-      utility: "Utilities",
+      calculator: "कॅल्क्युलेटर",
+      utility: "युटिलिटी",
       ai: "AI",
-      games: "Games",
+      games: "गेम्स",
     },
     pwa: {
-      install: "ॲप Install करा",
-      installShort: "Install",
+      install: "ॲप इन्स्टॉल करा",
+      installShort: "इन्स्टॉल",
       offline: "इंटरनेट बंद आहे — सेव्ह केलेली टूल्स वापरता येतील.",
-      iosTitle: "iPhone / iPad वर ToolNami Install करा",
+      iosTitle: "iPhone / iPad वर ToolNami इन्स्टॉल करा",
       iosSteps: "Safari मध्ये Share आयकॉनवर टॅप करा आणि Add to Home Screen निवडा.",
       close: "बंद करा",
     },
@@ -378,9 +602,127 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         },
         {
           title: "थीम आणि भाषा बदला",
-          body: "सूर्य/चंद्र बटणाने थीम बदला, मराठी, हिंदी किंवा English निवडा किंवा Surprise Me दाबून नवं टूल पहा.",
+          body: "सूर्य/चंद्र बटणाने थीम बदला, मराठी, हिंदी किंवा English निवडा किंवा सरप्राइज मी दाबून नवं टूल पहा.",
         },
       ],
+    },
+    common: {
+      platformHighlights: "प्लॅटफॉर्मची वैशिष्ट्ये",
+      noMatches: "जुळणारं टूल सापडलं नाही.",
+      clearSearch: "शोध साफ करा",
+      saveToFavorites: "{title} आवडत्यांमध्ये जतन करा",
+      removeFromFavorites: "{title} आवडत्यांमधून काढा",
+      close: "बंद करा",
+      open: "उघडा",
+      play: "खेळा",
+    },
+    userMenu: {
+      signIn: "साइन इन",
+      accountMenu: "खाते मेनू",
+      dashboard: "डॅशबोर्ड",
+      savedFavorites: "आवडती टूल्स",
+      accountSettings: "खाते सेटिंग्ज",
+      logOut: "लॉग आउट",
+    },
+    searchPalette: {
+      title: "ToolNami शोध खिडकी",
+      placeholder: `${TOTAL_TOOLS_COUNT} टूल्स आणि ${TOTAL_GAMES_COUNT} गेम्स शोधा...`,
+      quickActions: "झटपट क्रिया",
+      gamesAction: `${TOTAL_GAMES_COUNT} गेम्स`,
+      supportAction: "UPI सपोर्ट",
+      themeAction: "थीम",
+      surpriseAction: "सरप्राइज मी",
+      savedBookmarks: "जतन केलेले",
+      recentlyUsed: "नुकतीच वापरलेली",
+      arcadeGames: "गेम्स",
+      matchingResults: "जुळणारे निकाल",
+      popularTools: "लोकप्रिय टूल्स",
+      keyboardHint: "↑↓ आणि Enter",
+      noDirectMatches: "“{query}” साठी निकाल सापडले नाहीत",
+      noMatchHint: "PDF, PNG, JSON, Chess किंवा Sudoku शोधून पहा.",
+      browseDirectory: "सर्व टूल्स पहा",
+      openArcade: `${TOTAL_GAMES_COUNT} गेम्स उघडा`,
+      viewAllTools: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स पहा`,
+      gameTag: "गेम",
+      catLabels: {
+        all: "सर्व",
+        games: `गेम्स (${TOTAL_GAMES_COUNT})`,
+        pdf: "PDF",
+        image: "फोटो",
+        developer: "डेव्हलपर",
+        calculator: "कॅल्क्युलेटर",
+        text: "मजकूर",
+        seo: "SEO",
+        ai: "AI",
+        utility: "युटिलिटी",
+      },
+    },
+    directory: {
+      badge: `संपूर्ण टूल्स यादी (${TOTAL_TOOLS_COUNT} टूल्स)`,
+      title: "सर्व ToolNami टूल्स एकाच ठिकाणी",
+      subtitle: "नावाने शोधा, कॅटेगरीनुसार निवडा, लोकप्रियतेनुसार क्रम लावा किंवा ग्रिड आणि यादी दृश्य बदला.",
+      searchPlaceholder: `${TOTAL_TOOLS_COUNT} टूल्स नाव किंवा शब्दाने शोधा…`,
+      searchButton: "शोधा",
+      flagshipBadge: "प्रमुख स्टुडिओ",
+      featuredLiveTitle: "विशेष लाइव्ह टूल्स",
+      featuredLiveSubtitle: "तुमच्या ब्राउझरमध्ये १००% सुरक्षितपणे चालणारी लोकप्रिय टूल्स.",
+      allTools: "सर्व टूल्स",
+      saved: "आवडते",
+      loading: "टूल्स लोड होत आहेत…",
+      showingCount: "{count} टूल्स दिसत आहेत",
+      inCategory: "{category} मध्ये",
+      inSaved: "आवडत्यांमध्ये",
+      forQuery: "“{query}” साठी",
+      sortLabel: "क्रम:",
+      sortFeatured: "प्रमुख आधी",
+      sortPopular: "सर्वाधिक लोकप्रिय",
+      sortAz: "अक्षरक्रमाने (A–Z)",
+      grid: "ग्रिड",
+      list: "यादी",
+      loadErrorTitle: "टूल्स लोड होऊ शकली नाहीत",
+      loadErrorBody: "कृपया इंटरनेट तपासा आणि पेज पुन्हा लोड करा.",
+      noSavedTitle: "अजून आवडतं टूल नाही",
+      noSavedBody: "कोणत्याही टूल कार्डवरील हृदय बटण दाबून ते इथे सेव्ह करा.",
+      noMatchTitle: "शोधाला जुळणारी टूल्स नाहीत",
+      noMatchBody: "दुसरा शब्द शोधा किंवा फिल्टर साफ करून सर्व टूल्स पहा.",
+      resetFilters: "फिल्टर साफ करा",
+      openTool: "टूल उघडा",
+      previous: "मागे",
+      next: "पुढे",
+    },
+    gamesPage: {
+      badge: `ToolNami गेम्स · ${TOTAL_GAMES_COUNT} गेम्स`,
+      titleStart: "झटपट ब्राउझर गेम्स, ",
+      titleHighlight: "हलक्या विश्रांतीसाठी",
+      subtitle: "बोर्ड, आर्केड आणि कोडी गेम्स — थेट ब्राउझरमध्ये, सेव्ह केलेल्या हाय स्कोर आणि मोबाइल कंट्रोलसह.",
+      searchPlaceholder: `${TOTAL_GAMES_COUNT} गेम्स शोधा (Chess, Sudoku, Snake, Math...)`,
+      soundOn: "आवाज सुरू",
+      soundOff: "आवाज बंद",
+      bestScores: "तुमचे सर्वोत्तम स्कोर",
+      winsLabel: "विजय",
+      matchesLabel: "सामन्यांपैकी",
+      firstMatchHint: "तुमचा पहिला गेम पूर्ण करा आणि इथे स्कोर जतन करा.",
+      playChess: "बुद्धिबळ खेळा →",
+      recentlyPlayed: "नुकतेच खेळलेले",
+      quickResume: "लगेच सुरू करा",
+      resume: "पुन्हा खेळा",
+      allGamesBadge: `सर्व ${TOTAL_GAMES_COUNT} गेम्स`,
+      sectionTitle: "बोर्ड, आर्केड, कोडी आणि रिफ्लेक्स गेम्स",
+      showingPlayable: "{count} गेम्स खेळण्यासाठी तयार",
+      noGamesMatch: "या शोधाला जुळणारे गेम्स नाहीत. सर्व गेम्स निवडून पुन्हा पहा.",
+      comingNextTitle: "लवकरच येत आहेत · बॅच 3",
+      comingNextSubtitle: "अधिक स्ट्रॅटेजी आणि कोडी गेम्स लवकरच — नियम पाहण्यासाठी कार्डवर टॅप करा.",
+      queuedLabel: "{count} रांगेत",
+      batchLabel: "बॅच {batch}",
+      winsScore: "विजय",
+      scoreLabel: "स्कोर",
+      catLabels: {
+        all: "सर्व गेम्स",
+        board: "बोर्ड आणि रणनीती",
+        arcade: "आर्केड",
+        puzzle: "कोडी",
+        reflex: "शब्द आणि वेग",
+      },
     },
   },
   hi: {
@@ -398,7 +740,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       language: "भाषा",
       menu: "मेनू खोलें",
       closeMenu: "मेनू बंद करें",
-      signIn: "Sign in",
+      signIn: "साइन इन",
     },
     hero: {
       eyebrow: `${TOTAL_TOOLS_COUNT} मुफ़्त टूल्स · आपके ब्राउज़र में सुरक्षित`,
@@ -414,7 +756,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       toolsLabel: "मुफ़्त टूल्स",
       gamesLabel: "ब्राउज़र गेम्स",
       freeLabel: "हमेशा मुफ़्त",
-      noUploadValue: "No Upload",
+      noUploadValue: "अपलोड नहीं",
       noUploadLabel: "स्थानीय ब्राउज़र में",
     },
     sections: {
@@ -422,7 +764,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       savedTitle: "आपके पसंदीदा टूल्स",
       clear: "हटाएं",
       manageAll: "सभी देखें",
-      popularTitle: "Flagship टूल्स",
+      popularTitle: "प्रमुख टूल्स",
       popularSubtitle: "Xphantor Studio सहित हमारे प्रमुख और लोकप्रिय टूल्स।",
       viewAllTools: `सभी ${TOTAL_TOOLS_COUNT} टूल्स देखें`,
       allToolsDir: `${TOTAL_TOOLS_COUNT} टूल्स`,
@@ -436,7 +778,7 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       arcadeTitle: "गेम्स",
       arcadeSubtitle: "बिना डाउनलोड के तुरंत खेलें और अपना हाई स्कोर सेव करें।",
       openArcade: "गेम्स खेलें",
-      playAllGames: `Play All ${TOTAL_GAMES_COUNT} Games`,
+      playAllGames: `सभी ${TOTAL_GAMES_COUNT} गेम्स खेलें`,
       whyTitle: "ToolNami क्यों?",
       whySubtitle: "तेज़, सुरक्षित और आसान उपयोग के लिए बनाया गया।",
       trustTitle: "तेज़, शांत और पूरी तरह सुरक्षित",
@@ -454,17 +796,17 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       footerDisclaimerBody:
         "मुख्य PDF, इमेज, टेक्स्ट और डेवलपर टूल्स आपके ब्राउज़र में ही चलते हैं। कैलकुलेटर केवल जानकारी के लिए हैं।",
       footerTagline: "तेज़, शांत और सुरक्षित ऑनलाइन टूल्स।",
-      privacy: "Privacy",
-      terms: "Terms",
+      privacy: "गोपनीयता",
+      terms: "नियम",
     },
     why: {
-      fastTitle: "Fast",
+      fastTitle: "तेज़",
       fastBody: "बिना किसी इंतज़ार के सीधे आपके ब्राउज़र में तुरंत परिणाम।",
-      privateTitle: "Private",
+      privateTitle: "निजी",
       privateBody: "आपकी फाइलें आपके डिवाइस पर रहती हैं — कहीं अपलोड नहीं होतीं।",
-      freeTitle: "Free",
+      freeTitle: "मुफ़्त",
       freeBody: `सभी ${TOTAL_TOOLS_COUNT} टूल्स और ${TOTAL_GAMES_COUNT} गेम्स १००% मुफ़्त।`,
-      noSignupTitle: "No Signup",
+      noSignupTitle: "साइनअप नहीं",
       noSignupBody: "खाता बनाए बिना कोई भी टूल या गेम तुरंत इस्तेमाल करें।",
     },
     badges: {
@@ -475,14 +817,14 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     categories: {
       all: "सभी",
       pdf: "PDF",
-      image: "Image",
-      text: "Text",
-      developer: "Developer",
+      image: "इमेज",
+      text: "टेक्स्ट",
+      developer: "डेवलपर",
       seo: "SEO",
-      calculator: "Calculators",
-      utility: "Utilities",
+      calculator: "कैलकुलेटर",
+      utility: "यूटिलिटी",
       ai: "AI",
-      games: "Games",
+      games: "गेम्स",
     },
     pwa: {
       install: "ऐप इंस्टॉल करें",
@@ -509,9 +851,127 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         },
         {
           title: "थीम और भाषा बदलें",
-          body: "थीम बटन से स्मूथ बदलाव देखें, हिंदी, मराठी या English चुनें, या Surprise Me से नया टूल खोलें।",
+          body: "थीम बटन से स्मूथ बदलाव देखें, हिंदी, मराठी या English चुनें, या सरप्राइज मी से नया टूल खोलें।",
         },
       ],
+    },
+    common: {
+      platformHighlights: "प्लेटफ़ॉर्म की विशेषताएँ",
+      noMatches: "कोई मिलता टूल नहीं मिला।",
+      clearSearch: "खोज साफ़ करें",
+      saveToFavorites: "{title} पसंदीदा में सहेजें",
+      removeFromFavorites: "{title} पसंदीदा से हटाएं",
+      close: "बंद करें",
+      open: "खोलें",
+      play: "खेलें",
+    },
+    userMenu: {
+      signIn: "साइन इन",
+      accountMenu: "अकाउंट मेनू",
+      dashboard: "डैशबोर्ड",
+      savedFavorites: "पसंदीदा टूल्स",
+      accountSettings: "अकाउंट सेटिंग्स",
+      logOut: "लॉग आउट",
+    },
+    searchPalette: {
+      title: "ToolNami खोज विंडो",
+      placeholder: `${TOTAL_TOOLS_COUNT} टूल्स और ${TOTAL_GAMES_COUNT} गेम्स खोजें...`,
+      quickActions: "त्वरित कार्य",
+      gamesAction: `${TOTAL_GAMES_COUNT} गेम्स`,
+      supportAction: "UPI सपोर्ट",
+      themeAction: "थीम",
+      surpriseAction: "सरप्राइज मी",
+      savedBookmarks: "सहेजे गए बुकमार्क",
+      recentlyUsed: "हाल ही में उपयोग किए गए",
+      arcadeGames: "गेम्स",
+      matchingResults: "मिलते-जुलते परिणाम",
+      popularTools: "लोकप्रिय टूल्स",
+      keyboardHint: "↑↓ और Enter",
+      noDirectMatches: "“{query}” के लिए कोई परिणाम नहीं मिला",
+      noMatchHint: "PDF, PNG, JSON, Chess या Sudoku खोजकर देखें।",
+      browseDirectory: "सभी टूल्स देखें",
+      openArcade: `${TOTAL_GAMES_COUNT} गेम्स खोलें`,
+      viewAllTools: `सभी ${TOTAL_TOOLS_COUNT} टूल्स देखें`,
+      gameTag: "गेम",
+      catLabels: {
+        all: "सभी",
+        games: `गेम्स (${TOTAL_GAMES_COUNT})`,
+        pdf: "PDF",
+        image: "इमेज",
+        developer: "डेवलपर",
+        calculator: "कैलकुलेटर",
+        text: "टेक्स्ट",
+        seo: "SEO",
+        ai: "AI",
+        utility: "यूटिलिटी",
+      },
+    },
+    directory: {
+      badge: `संपूर्ण टूल्स सूची (${TOTAL_TOOLS_COUNT} टूल्स)`,
+      title: "सभी ToolNami टूल्स एक ही जगह पर",
+      subtitle: "नाम से खोजें, कैटेगरी चुनें, लोकप्रियता से क्रमबद्ध करें या ग्रिड और सूची दृश्य बदलें।",
+      searchPlaceholder: `${TOTAL_TOOLS_COUNT} टूल्स नाम या कीवर्ड से खोजें…`,
+      searchButton: "खोजें",
+      flagshipBadge: "प्रमुख स्टूडियो",
+      featuredLiveTitle: "प्रमुख लाइव टूल्स",
+      featuredLiveSubtitle: "आपके ब्राउज़र में १००% सुरक्षित चलने वाले लोकप्रिय टूल्स।",
+      allTools: "सभी टूल्स",
+      saved: "पसंदीदा",
+      loading: "टूल्स लोड हो रहे हैं…",
+      showingCount: "{count} टूल्स दिखा रहे हैं",
+      inCategory: "{category} में",
+      inSaved: "पसंदीदा में",
+      forQuery: "“{query}” के लिए",
+      sortLabel: "क्रम:",
+      sortFeatured: "प्रमुख पहले",
+      sortPopular: "सबसे लोकप्रिय",
+      sortAz: "वर्णमाला क्रम (A–Z)",
+      grid: "ग्रिड",
+      list: "सूची",
+      loadErrorTitle: "टूल्स लोड नहीं हो सके",
+      loadErrorBody: "कृपया इंटरनेट जांचें और पेज रीफ्रेश करें।",
+      noSavedTitle: "अभी कोई पसंदीदा टूल नहीं है",
+      noSavedBody: "किसी भी टूल कार्ड पर दिल आइकन दबाकर उसे यहाँ सहेजें।",
+      noMatchTitle: "आपकी खोज से कोई टूल नहीं मिला",
+      noMatchBody: "कोई अन्य शब्द खोजें या फ़िल्टर हटाकर सभी टूल्स देखें।",
+      resetFilters: "फ़िल्टर साफ़ करें",
+      openTool: "टूल खोलें",
+      previous: "पिछला",
+      next: "अगला",
+    },
+    gamesPage: {
+      badge: `ToolNami गेम्स · ${TOTAL_GAMES_COUNT} गेम्स`,
+      titleStart: "तुरंत ब्राउज़र गेम्स, ",
+      titleHighlight: "हल्के ब्रेक के लिए",
+      subtitle: "बोर्ड, आर्केड और पहेली गेम्स — सीधे ब्राउज़र में, सहेजे गए हाई स्कोर और मोबाइल कंट्रोल के साथ।",
+      searchPlaceholder: `${TOTAL_GAMES_COUNT} गेम्स खोजें (Chess, Sudoku, Snake, Math...)`,
+      soundOn: "आवाज़ चालू",
+      soundOff: "आवाज़ बंद",
+      bestScores: "आपके सर्वश्रेष्ठ स्कोर",
+      winsLabel: "जीत",
+      matchesLabel: "मैच",
+      firstMatchHint: "अपना पहला मैच पूरा करें और यहाँ रिकॉर्ड सहेजें।",
+      playChess: "शतरंज खेलें →",
+      recentlyPlayed: "हाल ही में खेले गए",
+      quickResume: "तुरंत शुरू करें",
+      resume: "फिर से खेलें",
+      allGamesBadge: `सभी ${TOTAL_GAMES_COUNT} गेम्स`,
+      sectionTitle: "बोर्ड, आर्केड, पहेली और रिफ्लेक्स गेम्स",
+      showingPlayable: "{count} गेम्स खेलने के लिए उपलब्ध",
+      noGamesMatch: "इस खोज से कोई गेम नहीं मिला। सभी चुनकर दोबारा देखें।",
+      comingNextTitle: "जल्द आ रहे हैं · बैच 3",
+      comingNextSubtitle: "और रणनीति और पहेली गेम्स जल्द — नियम देखने के लिए कार्ड पर टैप करें।",
+      queuedLabel: "{count} कतार में",
+      batchLabel: "बैच {batch}",
+      winsScore: "जीत",
+      scoreLabel: "स्कोर",
+      catLabels: {
+        all: "सभी गेम्स",
+        board: "बोर्ड और रणनीति",
+        arcade: "आर्केड",
+        puzzle: "पहेली",
+        reflex: "शब्द और गति",
+      },
     },
   },
 };

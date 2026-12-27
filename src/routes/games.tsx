@@ -15,6 +15,7 @@ import {
   type GameDefinition,
 } from "@/lib/games-data";
 import { useGamesStorage } from "@/hooks/use-games-storage";
+import { useLanguage } from "@/lib/i18n";
 
 export const Route = createFileRoute("/games")({
   head: () => ({
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/games")({
 });
 
 function GamesArcadePage() {
+  const { t } = useLanguage();
   const [category, setCategory] = useState<GameCategory>("all");
   const [query, setQuery] = useState("");
   const [activeGame, setActiveGame] = useState<GameDefinition | null>(null);
@@ -125,21 +127,20 @@ function GamesArcadePage() {
         <div className="mx-auto w-full max-w-6xl px-4 py-12 text-center sm:px-6 sm:py-16">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-accent px-3.5 py-1.5 text-xs font-bold text-accent-foreground shadow-soft">
-              <Gamepad2 className="size-3.5" /> ToolNami Arcade · 24 Games Hub
+              <Gamepad2 className="size-3.5" aria-hidden="true" /> {t.gamesPage.badge}
             </span>
           </Reveal>
 
           <Reveal delay={60}>
             <h1 className="mx-auto mt-5 max-w-3xl text-3xl leading-[1.1] font-bold text-balance sm:text-5xl">
-              Instant browser games,{" "}
-              <span className="text-gradient-brand">built for quick breaks</span>
+              {t.gamesPage.titleStart}
+              <span className="text-gradient-brand">{t.gamesPage.titleHighlight}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={110}>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Crisp strategy boards, physics arcade classics, and daily brain puzzles — all running
-              locally in your browser with saved high scores and mobile touch controls.
+              {t.gamesPage.subtitle}
             </p>
           </Reveal>
 
@@ -152,18 +153,18 @@ function GamesArcadePage() {
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search 24 games (Sudoku, Minesweeper, Chess, Snake, Math...)"
-                  aria-label="Search games"
+                  placeholder={t.gamesPage.searchPlaceholder}
+                  aria-label={t.gamesPage.searchPlaceholder}
                   className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground sm:text-base"
                 />
                 {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
-                    aria-label="Clear search"
+                    aria-label={t.common.clearSearch}
                     className="mr-1 rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
                   >
-                    <X className="size-4" />
+                    <X className="size-4" aria-hidden="true" />
                   </button>
                 ) : null}
               </div>
@@ -178,7 +179,7 @@ function GamesArcadePage() {
                 }`}
               >
                 {soundEnabled ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
-                <span>{soundEnabled ? "Sound On" : "Sound Off"}</span>
+                <span>{soundEnabled ? t.gamesPage.soundOn : t.gamesPage.soundOff}</span>
               </button>
             </div>
           </Reveal>
@@ -206,7 +207,7 @@ function GamesArcadePage() {
                         : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
                     }`}
                   >
-                    <span>{cat.label}</span>
+                    <span>{t.gamesPage.catLabels[cat.id] || cat.label}</span>
                     <span
                       className={`font-mono text-[11px] tabular-nums ${
                         active ? "text-primary-foreground/85" : "text-muted-foreground"
@@ -230,10 +231,10 @@ function GamesArcadePage() {
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <Trophy className="size-4 text-amber-500" />
-                <span>Your Best Scores</span>
+                <span>{t.gamesPage.bestScores}</span>
               </h2>
               <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                {totalWins} wins · {totalPlays} matches
+                {totalWins} {t.gamesPage.winsLabel} · {totalPlays} {t.gamesPage.matchesLabel}
               </span>
             </div>
 
@@ -252,7 +253,10 @@ function GamesArcadePage() {
                     <div className="min-w-0">
                       <div className="truncate text-xs font-bold text-foreground">{game.title}</div>
                       <div className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
-                        {game.scoreLabel}: {value}
+                        {game.scoreLabel === "Wins"
+                          ? t.gamesPage.winsScore
+                          : t.gamesPage.scoreLabel}
+                        : {value}
                         {game.scoreUnit ? ` ${game.scoreUnit}` : ""}
                       </div>
                     </div>
@@ -261,7 +265,7 @@ function GamesArcadePage() {
               </div>
             ) : (
               <div className="flex items-center justify-between rounded-xl border border-dashed border-border bg-background/60 px-4 py-3 text-xs text-muted-foreground">
-                <span>Finish your first match to pin your LocalStorage records here.</span>
+                <span>{t.gamesPage.firstMatchHint}</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -270,7 +274,7 @@ function GamesArcadePage() {
                   }}
                   className="ml-3 shrink-0 font-semibold text-primary hover:underline cursor-pointer"
                 >
-                  Play Chess →
+                  {t.gamesPage.playChess}
                 </button>
               </div>
             )}
@@ -281,9 +285,9 @@ function GamesArcadePage() {
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
                 <Clock className="size-4 text-primary" />
-                <span>Recently Played</span>
+                <span>{t.gamesPage.recentlyPlayed}</span>
               </h2>
-              <span className="text-xs text-muted-foreground">Quick resume</span>
+              <span className="text-xs text-muted-foreground">{t.gamesPage.quickResume}</span>
             </div>
 
             {recentGames.length > 0 ? (
@@ -301,7 +305,7 @@ function GamesArcadePage() {
                     <div className="min-w-0">
                       <div className="truncate text-xs font-bold text-foreground">{g.title}</div>
                       <div className="flex items-center gap-1 text-[11px] font-medium text-primary">
-                        <span>Resume</span>
+                        <span>{t.gamesPage.resume}</span>
                         <ArrowUpRight className="size-3" />
                       </div>
                     </div>
@@ -332,14 +336,14 @@ function GamesArcadePage() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-[11px] font-bold text-accent-foreground">
-              All 24 Games · Complete Arcade
+              {t.gamesPage.allGamesBadge}
             </span>
             <h2 className="mt-2.5 text-2xl font-bold text-foreground sm:text-3xl">
-              Board, Arcade, Puzzle &amp; Reflex Classics
+              {t.gamesPage.sectionTitle}
             </h2>
           </div>
           <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            Showing {playableGames.length} playable {playableGames.length === 1 ? "game" : "games"}
+            {t.gamesPage.showingPlayable.replace("{count}", String(playableGames.length))}
           </span>
         </div>
 
@@ -357,7 +361,7 @@ function GamesArcadePage() {
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">
-            No playable games match that filter yet. Try switching back to All or clearing search.
+            {t.gamesPage.noGamesMatch}
           </div>
         )}
       </section>
@@ -369,15 +373,14 @@ function GamesArcadePage() {
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold text-foreground sm:text-2xl">
-                  Coming Next · Batch 3
+                  {t.gamesPage.comingNextTitle}
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  8 more Strategy, Puzzle &amp; Reflex games queued up — tap any card to preview
-                  rules and save to your watchlist.
+                  {t.gamesPage.comingNextSubtitle}
                 </p>
               </div>
               <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                {upcomingGames.length} queued
+                {t.gamesPage.queuedLabel.replace("{count}", String(upcomingGames.length))}
               </span>
             </div>
 

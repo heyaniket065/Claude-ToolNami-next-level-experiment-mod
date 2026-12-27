@@ -142,7 +142,7 @@ function Home() {
       {/* 4. Horizontally Scrollable Category Chips (PDF, Image, Text, Developer, SEO, Calculators, AI, Games) */}
       <section
         aria-label={t.sections.categoriesTitle}
-        className="mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6 lg:mt-[120px]"
+        className="mx-auto mt-3.5 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-[120px]"
       >
         <Reveal>
           <div
@@ -384,7 +384,7 @@ function Home() {
                   <h3 className="text-lg font-semibold text-card-foreground transition-colors group-hover:text-primary">
                     {game.title}
                   </h3>
-                  <p className="line-clamp-1 text-base text-muted-foreground">{game.tagline}</p>
+                  <p className="line-clamp-2 text-base text-muted-foreground">{game.tagline}</p>
                 </div>
               </Link>
             ))}
