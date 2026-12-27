@@ -108,6 +108,23 @@ export type Translations = {
     iosSteps: string;
     close: string;
   };
+  appDownload: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    downloadBtn: string;
+    downloadShort: string;
+    githubReleaseBtn: string;
+    versionNote: string;
+    features: {
+      downloads: string;
+      uploads: string;
+      offline: string;
+      free: string;
+    };
+    guideToggle: string;
+    steps: string[];
+  };
   tour: {
     stepOf: string;
     skip: string;
@@ -330,6 +347,27 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       iosTitle: "Install ToolNami on iPhone / iPad",
       iosSteps: "Tap the Share icon in Safari, then choose Add to Home Screen.",
       close: "Close",
+    },
+    appDownload: {
+      badge: "Android App · Direct APK",
+      title: "ToolNami in your pocket",
+      subtitle: `Get all ${TOTAL_TOOLS_COUNT} tools and ${TOTAL_GAMES_COUNT} games inside a sleek, lightweight Android app with native downloads, camera uploads, and offline fallback.`,
+      downloadBtn: "Download APK",
+      downloadShort: "Get APK",
+      githubReleaseBtn: "GitHub Release",
+      versionNote: "Direct install from GitHub · Free · No ads",
+      features: {
+        downloads: "Direct PDF & image downloads",
+        uploads: "Camera & file upload support",
+        offline: "Pull-to-refresh & offline mode",
+        free: "Lightweight, fast & privacy-first",
+      },
+      guideToggle: "How to install APK on Android",
+      steps: [
+        "Tap Download APK to save the file from GitHub Releases.",
+        "Open the downloaded APK and allow 'Install unknown apps' for your browser if prompted.",
+        "Tap Install and launch ToolNami from your home screen.",
+      ],
     },
     tour: {
       stepOf: "Step {current} of {total}",
@@ -585,6 +623,27 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       iosSteps: "Safari मध्ये Share आयकॉनवर टॅप करा आणि Add to Home Screen निवडा.",
       close: "बंद करा",
     },
+    appDownload: {
+      badge: "Android ॲप · थेट APK",
+      title: "ToolNami आता तुमच्या खिशात",
+      subtitle: `सर्व ${TOTAL_TOOLS_COUNT} टूल्स आणि ${TOTAL_GAMES_COUNT} गेम्स आता हलक्या आणि वेगवान Android ॲपमध्ये — डायरेक्ट डाउनलोड, कॅमेरा अपलोड आणि ऑफलाइन सपोर्टसह.`,
+      downloadBtn: "APK डाउनलोड करा",
+      downloadShort: "APK घ्या",
+      githubReleaseBtn: "GitHub रिलीज",
+      versionNote: "GitHub वरून थेट डाउनलोड · मोफत · जाहिरातमुक्त",
+      features: {
+        downloads: "थेट PDF व इमेज डाउनलोड",
+        uploads: "कॅमेरा व फाइल अपलोड सपोर्ट",
+        offline: "पुल-टू-रिफ्रेश आणि ऑफलाइन मोड",
+        free: "हलकं, वेगवान आणि प्रायव्हसी-फर्स्ट",
+      },
+      guideToggle: "Android वर APK कसं इन्स्टॉल करावं",
+      steps: [
+        "APK डाउनलोड करा बटनावर टॅप करून GitHub वरून फाइल सेव्ह करा.",
+        "डाउनलोड केलेली APK फाइल उघडा आणि विचारल्यास ब्राउझरसाठी 'Install unknown apps' ला परवानगी द्या.",
+        "Install दाबा आणि होम स्क्रीनवरून ToolNami सुरू करा.",
+      ],
+    },
     tour: {
       stepOf: "पायरी {current} / {total}",
       skip: "वगळा",
@@ -833,6 +892,27 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       iosTitle: "iPhone / iPad पर ToolNami इंस्टॉल करें",
       iosSteps: "Safari में Share आइकन पर टैप करें और Add to Home Screen चुनें।",
       close: "बंद करें",
+    },
+    appDownload: {
+      badge: "Android ऐप · सीधा APK",
+      title: "ToolNami अब आपकी जेब में",
+      subtitle: `सभी ${TOTAL_TOOLS_COUNT} टूल्स और ${TOTAL_GAMES_COUNT} गेम्स अब हल्के और तेज़ Android ऐप में — सीधे डाउनलोड, कैमरा अपलोड और ऑफ़लाइन सपोर्ट के साथ।`,
+      downloadBtn: "APK डाउनलोड करें",
+      downloadShort: "APK लें",
+      githubReleaseBtn: "GitHub रिलीज़",
+      versionNote: "GitHub से सीधा डाउनलोड · मुफ़्त · बिना विज्ञापन",
+      features: {
+        downloads: "सीधे PDF व इमेज डाउनलोड",
+        uploads: "कैमरा व फ़ाइल अपलोड सपोर्ट",
+        offline: "पुल-टू-रिफ्रेश और ऑफ़लाइन मोड",
+        free: "हल्का, तेज़ और प्राइवेसी-फ़र्स्ट",
+      },
+      guideToggle: "Android पर APK कैसे इंस्टॉल करें",
+      steps: [
+        "APK डाउनलोड करें बटन पर टैप करके GitHub से फ़ाइल सेव करें।",
+        "डाउनलोड की गई APK फ़ाइल खोलें और पूछने पर ब्राउज़र के लिए 'Install unknown apps' की अनुमति दें।",
+        "Install पर टैप करें और होम स्क्रीन से ToolNami खोलें।",
+      ],
     },
     tour: {
       stepOf: "चरण {current} / {total}",

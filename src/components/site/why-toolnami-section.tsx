@@ -36,14 +36,14 @@ export function WhyToolNamiSection() {
   return (
     <section
       aria-label={t.sections.whyTitle}
-      className="mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6 lg:mt-[120px]"
+      className="mx-auto mt-12 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-24"
     >
       <Reveal>
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t.sections.whyTitle}
           </h2>
-          <p className="mx-auto mt-2.5 max-w-xl text-base text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:mt-2.5 sm:text-base">
             {t.sections.whySubtitle}
           </p>
         </div>
@@ -52,15 +52,15 @@ export function WhyToolNamiSection() {
       <Reveal delay={80}>
         <div
           data-testid="why-toolnami-grid"
-          className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4"
         >
           {pillars.map(({ key, Icon, title, body }) => (
-            <div key={key} className="card-ocean flex flex-col items-start gap-3 p-6">
-              <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                <Icon className="size-6" aria-hidden="true" />
+            <div key={key} className="card-ocean flex flex-col items-start gap-2.5 p-4 sm:gap-3 sm:p-6">
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary sm:size-12 sm:rounded-2xl">
+                <Icon className="size-5 sm:size-6" aria-hidden="true" />
               </span>
-              <h3 className="text-xl font-bold text-card-foreground">{title}</h3>
-              <p className="text-base leading-relaxed text-muted-foreground">{body}</p>
+              <h3 className="text-base font-bold text-card-foreground sm:text-xl">{title}</h3>
+              <p className="text-xs leading-relaxed text-muted-foreground sm:text-base">{body}</p>
             </div>
           ))}
         </div>

@@ -12,12 +12,12 @@ export function CalmBottomBanner() {
   return (
     <section
       aria-label="ToolNami sponsorship notice"
-      className="mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6 lg:mt-[120px]"
+      className="mx-auto mt-12 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-24"
     >
-      <div className="ocean-glass flex flex-col items-start justify-between gap-4 rounded-[24px] border border-border p-6 shadow-soft sm:flex-row sm:items-center sm:p-7">
+      <div className="ocean-glass flex flex-col items-start justify-between gap-4 rounded-[24px] border border-border p-5 shadow-soft sm:flex-row sm:items-center sm:p-7">
         <div className="min-w-0">
           <h2 className="text-base font-semibold text-foreground">{t.sections.calmBannerTitle}</h2>
-          <p className="mt-1 text-base text-muted-foreground">{t.sections.calmBannerBody}</p>
+          <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t.sections.calmBannerBody}</p>
         </div>
         <button
           type="button"

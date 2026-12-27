@@ -124,7 +124,7 @@ function GamesArcadePage() {
     <div className="page-enter">
       {/* Arcade Hero */}
       <section className="surface-hero border-b border-border">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 text-center sm:px-6 sm:py-16">
+        <div className="mx-auto w-full max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-16">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-accent px-3.5 py-1.5 text-xs font-bold text-accent-foreground shadow-soft">
               <Gamepad2 className="size-3.5" aria-hidden="true" /> {t.gamesPage.badge}
@@ -132,23 +132,23 @@ function GamesArcadePage() {
           </Reveal>
 
           <Reveal delay={60}>
-            <h1 className="mx-auto mt-5 max-w-3xl text-3xl leading-[1.1] font-bold text-balance sm:text-5xl">
+            <h1 className="mx-auto mt-4 max-w-3xl text-3xl leading-[1.08] font-bold text-balance sm:mt-5 sm:text-5xl">
               {t.gamesPage.titleStart}
               <span className="text-gradient-brand">{t.gamesPage.titleHighlight}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={110}>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:text-base">
               {t.gamesPage.subtitle}
             </p>
           </Reveal>
 
           {/* Search Bar + Sound Switch */}
           <Reveal delay={160}>
-            <div className="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="flex flex-1 items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-soft focus-within:border-primary/40 focus-within:shadow-lift">
-                <Search className="ml-2 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col gap-2.5 sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
+              <div className="ocean-search-glass flex flex-1 items-center gap-2 rounded-full p-1.5 pl-4 sm:p-2 sm:pl-5">
+                <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
                 <input
                   type="search"
                   value={query}
@@ -162,7 +162,7 @@ function GamesArcadePage() {
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label={t.common.clearSearch}
-                    className="mr-1 rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+                    className="mr-1 rounded-full p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -172,10 +172,10 @@ function GamesArcadePage() {
               <button
                 type="button"
                 onClick={toggleSound}
-                className={`inline-flex h-14 items-center justify-center gap-2 rounded-2xl border px-4 text-xs font-semibold shadow-soft transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`ocean-glass inline-flex h-12 items-center justify-center gap-2 rounded-full border px-5 text-xs font-semibold shadow-soft transition-colors whitespace-nowrap shrink-0 cursor-pointer sm:h-14 ${
                   soundEnabled
-                    ? "border-primary/30 bg-card text-primary"
-                    : "border-border bg-card text-muted-foreground"
+                    ? "border-primary/35 text-primary"
+                    : "border-border text-muted-foreground"
                 }`}
               >
                 {soundEnabled ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
@@ -184,12 +184,12 @@ function GamesArcadePage() {
             </div>
           </Reveal>
 
-          {/* Category Filter Pills */}
+          {/* Category Filter Pills — horizontal swipe on mobile */}
           <Reveal delay={200}>
             <div
               role="tablist"
               aria-label="Filter games by category"
-              className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2"
+              className="no-scrollbar scroll-fade-x mx-auto mt-6 flex items-center justify-start gap-2 overflow-x-auto pb-1 pr-6 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pr-0 sm:[mask-image:none]"
             >
               {GAME_CATEGORIES.map((cat) => {
                 const active = category === cat.id;
@@ -201,7 +201,7 @@ function GamesArcadePage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategory(cat.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:text-sm ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:text-sm ${
                       active
                         ? "border-primary bg-primary text-primary-foreground shadow-soft"
                         : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
@@ -348,7 +348,7 @@ function GamesArcadePage() {
         </div>
 
         {playableGames.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {playableGames.map((game) => (
               <GameCard
                 key={game.slug}

@@ -1,10 +1,18 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Search, Shuffle, X } from "lucide-react";
+import { ArrowRight, Download, Search, Shuffle, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { APK_DOWNLOAD_URL, APK_FILENAME, APK_VERSION } from "@/lib/app-download";
 import { COMPLETE_TOOLS, searchTools } from "@/lib/complete-tools";
 import { useLanguage } from "@/lib/i18n";
 import { TOTAL_TOOLS_COUNT, getPopularBentoTools, toWebpAsset } from "@/lib/site-metrics";
+
+const QUICK_TOOL_LINKS = [
+  { label: "PDF Compress", slug: "pdf-compressor" },
+  { label: "Image Compress", slug: "image-compressor" },
+  { label: "QR Code", slug: "qr-code-generator" },
+  { label: "EMI Calc", slug: "emi-calculator" },
+];
 
 export function OceanWaveHero() {
   const navigate = useNavigate();
@@ -55,12 +63,12 @@ export function OceanWaveHero() {
     <section className="surface-hero relative z-20 flex w-full flex-col justify-center overflow-x-clip border-b border-border/70 sm:min-h-[calc(100svh-4rem)]">
       {/* Decorative Background Layer (clipped independently so search dropdown never clips) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft Glowing Yellow Sun cleanly above the headline */}
-        <div className="hero-sun-halo absolute -top-10 left-1/2 size-36 -translate-x-1/2 rounded-full sm:-top-10 sm:size-64 lg:-top-12 lg:size-80" />
-        <div className="absolute top-2.5 left-1/2 size-11 -translate-x-1/2 rounded-full bg-accent/85 shadow-[0_0_52px_color-mix(in_oklab,var(--accent)_60%,transparent)] dark:bg-accent/70 sm:top-8 sm:size-24 lg:top-10 lg:size-28" />
+        {/* Soft Glowing Yellow Sun framing the headline cleanly */}
+        <div className="hero-sun-halo absolute -top-8 left-1/2 size-44 -translate-x-1/2 rounded-full sm:-top-10 sm:size-64 lg:-top-12 lg:size-80" />
+        <div className="absolute top-6 left-1/2 size-14 -translate-x-1/2 rounded-full bg-accent/85 shadow-[0_0_56px_color-mix(in_oklab,var(--accent)_62%,transparent)] dark:bg-accent/70 sm:top-10 sm:size-24 lg:top-12 lg:size-28" />
 
         {/* Three Slowly Moving Blue SVG Waves (20s CSS loop) */}
-        <div className="absolute right-0 bottom-0 left-0 h-16 overflow-hidden sm:h-52 lg:h-60">
+        <div className="absolute right-0 bottom-0 left-0 h-20 overflow-hidden sm:h-52 lg:h-60">
           {/* Wave 1 — Back */}
           <svg
             viewBox="0 0 1440 240"
@@ -98,24 +106,24 @@ export function OceanWaveHero() {
       </div>
 
       {/* Main Centered Hero Content */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 pt-[62px] pb-5 text-center sm:px-6 sm:pt-36 sm:pb-20 lg:pt-40">
-        <p className="text-xs font-semibold tracking-wide text-primary sm:text-base">
+      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 pt-24 pb-12 text-center sm:px-6 sm:pt-36 sm:pb-24 lg:pt-40">
+        <p className="text-xs font-semibold tracking-wider text-primary uppercase sm:text-sm">
           {t.hero.eyebrow}
         </p>
 
-        <h1 className="mx-auto mt-1.5 max-w-4xl text-[30px] leading-[1.06] font-bold tracking-tight text-foreground sm:mt-4 sm:text-6xl lg:text-7xl">
+        <h1 className="mx-auto mt-2.5 max-w-4xl text-[2.15rem] leading-[1.06] font-bold tracking-tight text-foreground sm:mt-4 sm:text-6xl lg:text-7xl">
           {t.hero.titleStart}
           <span className="text-gradient-brand">{t.hero.titleHighlight}</span>
         </h1>
 
-        <p className="mx-auto mt-2 max-w-2xl text-[13px] leading-snug text-muted-foreground sm:mt-5 sm:text-lg sm:leading-relaxed">
+        <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg">
           {t.hero.subtitle}
         </p>
 
         {/* Frosted White Glass Search Bar with Blue Focus Glow & Suggestions Dropdown */}
         <div
           ref={searchBoxRef}
-          className="relative mx-auto mt-3.5 w-full max-w-2xl text-left sm:mt-9"
+          className="relative mx-auto mt-6 w-full max-w-2xl text-left sm:mt-9"
         >
           <form
             onSubmit={handleSearch}
@@ -131,7 +139,7 @@ export function OceanWaveHero() {
               {!term ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 flex w-full items-center truncate text-left text-base text-muted-foreground"
+                  className="pointer-events-none absolute inset-y-0 left-0 flex w-full items-center truncate text-left text-sm text-muted-foreground sm:text-base"
                 >
                   <span className="truncate sm:hidden">
                     {`${t.nav.search} ${TOTAL_TOOLS_COUNT} ${t.nav.tools.toLowerCase()}...`}
@@ -168,14 +176,14 @@ export function OceanWaveHero() {
                   setTerm("");
                   inputRef.current?.focus();
                 }}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+                className="inline-flex min-h-[42px] min-w-[42px] shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
             ) : null}
             <button
               type="submit"
-              className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-transform duration-150 hover:brightness-105 active:scale-[0.98] cursor-pointer sm:px-6 whitespace-nowrap"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-transform duration-150 hover:brightness-105 active:scale-[0.98] cursor-pointer sm:min-h-[46px] sm:px-6 whitespace-nowrap"
             >
               {t.hero.searchButton}
             </button>
@@ -211,10 +219,12 @@ export function OceanWaveHero() {
                           className="size-9 shrink-0 rounded-xl bg-muted/40 object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-base font-semibold text-foreground">
+                          <p className="truncate text-sm font-semibold text-foreground sm:text-base">
                             {tool.title}
                           </p>
-                          <p className="truncate text-sm text-muted-foreground">{tool.summary}</p>
+                          <p className="truncate text-xs text-muted-foreground sm:text-sm">
+                            {tool.summary}
+                          </p>
                         </div>
                         <ArrowRight
                           className="size-4 shrink-0 text-primary opacity-75"
@@ -225,7 +235,7 @@ export function OceanWaveHero() {
                   ))}
                 </ul>
               ) : (
-                <p className="px-3 py-4 text-center text-base text-muted-foreground">
+                <p className="px-3 py-4 text-center text-sm text-muted-foreground sm:text-base">
                   {t.common.noMatches}
                 </p>
               )}
@@ -249,13 +259,26 @@ export function OceanWaveHero() {
           ) : null}
         </div>
 
+        {/* One-tap popular tool shortcuts for mobile thumb ergonomics */}
+        <div className="no-scrollbar mx-auto mt-3.5 flex max-w-2xl items-center justify-start gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:justify-center">
+          {QUICK_TOOL_LINKS.map((item) => (
+            <Link
+              key={item.slug}
+              to={`/tools/${item.slug}`}
+              className="inline-flex min-h-[34px] shrink-0 items-center rounded-full border border-border/75 bg-card/75 px-3.5 text-xs font-medium text-muted-foreground backdrop-blur-md transition-colors hover:border-primary/45 hover:text-primary active:scale-95 whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
         {/* Primary Action Row: Single Yellow Main Button + Ocean Glass Secondary */}
-        <div className="mt-3 flex flex-col items-center justify-center gap-2 sm:mt-9 sm:flex-row sm:gap-3">
+        <div className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
           <Link
             to="/tools"
             search={{ page: 1 }}
             data-testid="primary-yellow-cta"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-semibold text-accent-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:min-h-[50px] sm:w-auto sm:text-base whitespace-nowrap"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-accent px-8 text-sm font-semibold text-accent-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98] sm:min-h-[52px] sm:w-auto sm:text-base whitespace-nowrap"
           >
             <span>{t.hero.exploreCta}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -264,11 +287,27 @@ export function OceanWaveHero() {
             type="button"
             onClick={handleSurpriseMe}
             data-testid="surprise-me-btn"
-            className="ocean-glass inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-border px-7 text-sm font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary active:scale-[0.98] sm:min-h-[50px] sm:w-auto sm:text-base cursor-pointer whitespace-nowrap"
+            className="ocean-glass inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-border px-7 text-sm font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary active:scale-[0.98] sm:min-h-[52px] sm:w-auto sm:text-base cursor-pointer whitespace-nowrap"
           >
             <Shuffle className="size-4 text-primary" aria-hidden="true" />
             <span>{t.hero.surpriseMe}</span>
           </button>
+        </div>
+
+        {/* Subtle direct Android APK link for instant mobile discovery */}
+        <div className="mt-4 flex items-center justify-center">
+          <a
+            href={APK_DOWNLOAD_URL}
+            download={APK_FILENAME}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full px-3.5 text-xs font-semibold text-primary transition-colors hover:bg-primary-soft/60 sm:text-sm"
+          >
+            <Download className="size-3.5" aria-hidden="true" />
+            <span>
+              {t.appDownload.downloadBtn} (Android v{APK_VERSION})
+            </span>
+          </a>
         </div>
 
         <p className="sr-only">Total available tools: {TOTAL_TOOLS_COUNT}</p>

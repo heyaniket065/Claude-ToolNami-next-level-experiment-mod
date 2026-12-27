@@ -122,7 +122,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, viewport-fit=cover",
+      },
       { title: "ToolNami — Fast, Free Online Tools" },
       {
         name: "description",
@@ -374,7 +377,7 @@ function RootComponent() {
           <Toaster
             position="bottom-center"
             offset={{ bottom: 24 }}
-            mobileOffset={{ bottom: 84 }}
+            mobileOffset={{ bottom: 98 }}
             richColors
           />
         </AuthProvider>

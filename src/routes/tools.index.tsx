@@ -152,13 +152,13 @@ function ToolsPage() {
   return (
     <div className="page-enter">
       <section className="surface-hero border-b border-border">
-        <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-3 py-1.5 text-xs font-semibold text-primary backdrop-blur-md">
               <LayoutGrid className="size-3.5" aria-hidden="true" /> {t.directory.badge}
             </span>
-            <h1 className="mt-5 text-3xl font-bold sm:text-5xl">{t.directory.title}</h1>
-            <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+            <h1 className="mt-4 text-3xl font-bold sm:mt-5 sm:text-5xl">{t.directory.title}</h1>
+            <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:mt-4 sm:text-lg">
               {t.directory.subtitle}
             </p>
           </Reveal>
@@ -171,12 +171,12 @@ function ToolsPage() {
               }}
               role="search"
               aria-label="Directory tool search"
-              className="mt-8 flex max-w-2xl items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-soft focus-within:border-primary/40 focus-within:shadow-lift"
+              className="ocean-search-glass mt-6 flex max-w-2xl items-center gap-2 rounded-full p-1.5 pl-4 sm:mt-8 sm:p-2 sm:pl-5"
             >
               <label htmlFor="directory-search-input" className="sr-only">
                 {t.directory.searchPlaceholder}
               </label>
-              <Search className="ml-2 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
               <input
                 id="directory-search-input"
                 value={term}
@@ -200,7 +200,7 @@ function ToolsPage() {
               <button
                 type="submit"
                 aria-label={t.directory.searchButton}
-                className="inline-flex h-11 shrink-0 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95 cursor-pointer"
+                className="inline-flex h-11 shrink-0 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-95 cursor-pointer"
               >
                 {t.directory.searchButton}
               </button>
@@ -226,7 +226,7 @@ function ToolsPage() {
               </div>
             </div>
           </Reveal>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {liveTools.map((tool, i) => (
               <Reveal key={tool.slug} delay={Math.min(i * 60, 240)} className="h-full">
                 <LiveToolCard tool={tool} />
@@ -236,9 +236,13 @@ function ToolsPage() {
         </section>
       ) : null}
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-        {/* Category & Saved Filter Bar */}
-        <div role="group" aria-label="Filter tools by category" className="flex flex-wrap gap-2">
+      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-14">
+        {/* Category & Saved Filter Bar — horizontal swipe on mobile, wrapped on desktop */}
+        <div
+          role="group"
+          aria-label="Filter tools by category"
+          className="no-scrollbar scroll-fade-x flex items-center gap-2 overflow-x-auto pb-2 pr-6 sm:flex-wrap sm:overflow-visible sm:pr-0 sm:[mask-image:none]"
+        >
           <button
             type="button"
             onClick={() => {
@@ -246,7 +250,7 @@ function ToolsPage() {
               setSearch({ category: undefined });
             }}
             aria-pressed={!category && !onlySaved}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
               !category && !onlySaved
                 ? "border-primary bg-primary text-primary-foreground shadow-soft"
                 : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
@@ -263,7 +267,7 @@ function ToolsPage() {
               setSearch({ page: 1 });
             }}
             aria-pressed={onlySaved}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
               onlySaved
                 ? "border-rose-500 bg-rose-500 text-white shadow-soft"
                 : "border-border bg-card text-muted-foreground hover:border-rose-500/40 hover:text-rose-500"
@@ -283,7 +287,7 @@ function ToolsPage() {
                 setSearch({ category: c.slug });
               }}
               aria-pressed={category === c.slug && !onlySaved}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
                 category === c.slug && !onlySaved
                   ? "border-primary bg-primary text-primary-foreground shadow-soft"
                   : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-primary"
@@ -368,7 +372,7 @@ function ToolsPage() {
             <p className="mt-2 text-sm text-muted-foreground">{t.directory.loadErrorBody}</p>
           </div>
         ) : isPending ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <ToolCardSkeleton key={i} />
             ))}
@@ -397,12 +401,13 @@ function ToolsPage() {
             </button>
           </div>
         ) : viewMode === "grid" ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-3">
             {data.tools.map((tool, i) => (
-              <Reveal key={tool.id} delay={Math.min(i * 60, 240)} className="h-full">
+              <Reveal key={tool.id} delay={Math.min(i * 40, 200)} className="h-full">
                 <ToolCard
                   tool={tool}
                   category={categories.find((c: ToolCategory) => c.id === tool.category_id)}
+                  compact
                 />
               </Reveal>
             ))}

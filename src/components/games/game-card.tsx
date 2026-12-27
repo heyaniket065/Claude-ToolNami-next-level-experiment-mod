@@ -21,10 +21,8 @@ export function GameCard({ game, stat, hydrated, onPlay }: GameCardProps) {
 
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[24px] border bg-card text-left shadow-soft transition-all duration-300 ${
-        game.playable
-          ? "border-border hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lift active:scale-[0.98]"
-          : "border-border/80 hover:border-primary/30 active:scale-[0.98]"
+      className={`card-ocean group relative flex h-full flex-col overflow-hidden text-left ${
+        game.playable ? "" : "opacity-90"
       }`}
     >
       <button
@@ -35,11 +33,11 @@ export function GameCard({ game, stat, hydrated, onPlay }: GameCardProps) {
       >
         {/* Crisp Custom SVG Cover */}
         <div className="relative block w-full overflow-hidden">
-          <div className="transition-transform duration-300 ease-out group-hover:scale-[1.03]">
+          <div className="transition-transform duration-300 ease-out group-hover:scale-[1.04]">
             <GameCover slug={game.slug} title={game.title} />
           </div>
           {!game.playable ? (
-            <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-border/80 bg-card/90 px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground backdrop-blur-sm">
+            <span className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-full border border-border/80 bg-card/90 px-2 py-0.5 text-[10px] font-semibold text-muted-foreground backdrop-blur-sm sm:top-2.5 sm:right-2.5 sm:px-2.5 sm:text-[11px]">
               <Clock className="size-3" aria-hidden="true" />{" "}
               {t.gamesPage.batchLabel.replace("{batch}", String(game.batch))}
             </span>
@@ -47,18 +45,18 @@ export function GameCard({ game, stat, hydrated, onPlay }: GameCardProps) {
         </div>
 
         {/* Card Body */}
-        <div className="flex flex-1 flex-col gap-2.5 p-4 sm:p-5">
+        <div className="flex flex-1 flex-col gap-1.5 p-3 sm:gap-2.5 sm:p-4">
           {/* Category Pill + High Score/Wins Badge */}
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold sm:px-2.5 sm:text-[11px] ${
                 catMeta?.pastelClass ?? "bg-primary-soft text-primary border-primary/20"
               }`}
             >
               {catLabel}
             </span>
 
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-bold text-accent-foreground tabular-nums">
+            <span className="hidden items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] font-bold text-accent-foreground tabular-nums sm:inline-flex sm:text-[11px]">
               <Trophy className="size-3 text-amber-500" aria-hidden="true" />
               <span>
                 {badgeValue > 0
@@ -70,11 +68,13 @@ export function GameCard({ game, stat, hydrated, onPlay }: GameCardProps) {
             </span>
           </div>
 
-          <h3 className="text-base font-bold tracking-tight text-card-foreground transition-colors group-hover:text-primary sm:text-lg">
+          <h3 className="line-clamp-1 text-sm font-bold tracking-tight text-card-foreground transition-colors group-hover:text-primary sm:line-clamp-2 sm:text-base">
             {game.title}
           </h3>
 
-          <p className="line-clamp-2 text-sm text-muted-foreground">{game.tagline}</p>
+          <p className="line-clamp-1 text-xs text-muted-foreground sm:line-clamp-2 sm:text-sm">
+            {game.tagline}
+          </p>
         </div>
       </button>
     </article>

@@ -351,7 +351,7 @@ export function AiAssistant() {
           id="ai-assistant-launcher"
           title="Open ToolNami AI Copilot"
           aria-label="Open ToolNami AI Copilot"
-          className="fixed right-4 bottom-[82px] z-30 inline-flex size-11 items-center justify-center rounded-full border border-white/20 bg-primary text-primary-foreground shadow-lift transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 cursor-pointer lg:right-6 lg:bottom-6 lg:size-12"
+          className="fixed right-4 bottom-[94px] z-30 inline-flex size-12 items-center justify-center rounded-full border border-white/25 bg-primary text-primary-foreground shadow-lift transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 cursor-pointer lg:right-6 lg:bottom-6"
         >
           <MessageCircle className="size-5" aria-hidden="true" />
         </button>

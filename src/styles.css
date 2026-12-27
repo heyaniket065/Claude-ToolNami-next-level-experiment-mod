@@ -223,13 +223,15 @@
   body {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(circle at 12% 18%, oklch(0.65 0.14 236 / 9%), transparent 38%),
-      radial-gradient(circle at 88% 62%, oklch(0.62 0.15 245 / 8%), transparent 42%);
+      radial-gradient(ellipse 65% 45% at 10% 10%, oklch(0.68 0.14 232 / 11%), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 92% 48%, oklch(0.64 0.15 245 / 9%), transparent 58%),
+      radial-gradient(ellipse 50% 35% at 50% 92%, oklch(0.86 0.12 88 / 7%), transparent 60%);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     max-width: 100%;
     width: 100%;
@@ -238,9 +240,10 @@
 
   .dark body {
     background-image:
-      radial-gradient(circle at 16% 20%, oklch(0.52 0.16 242 / 14%), transparent 42%),
-      radial-gradient(circle at 86% 68%, oklch(0.46 0.15 232 / 12%), transparent 44%);
-    letter-spacing: 0.008em;
+      radial-gradient(ellipse 65% 45% at 14% 12%, oklch(0.54 0.16 240 / 16%), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 88% 58%, oklch(0.46 0.15 232 / 13%), transparent 60%),
+      radial-gradient(ellipse 45% 32% at 50% 95%, oklch(0.52 0.12 220 / 10%), transparent 62%);
+    letter-spacing: 0.006em;
   }
 
   a,
@@ -274,19 +277,40 @@
 @utility ocean-glass {
   background-color: var(--glass-bg);
   border-color: var(--glass-border);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+@utility ocean-dock {
+  background-color: oklch(1 0 0 / 82%);
+  border: 1px solid oklch(0.84 0.04 238 / 78%);
+  box-shadow:
+    0 14px 36px -10px oklch(0.32 0.12 248 / 24%),
+    0 2px 8px -2px oklch(0.32 0.1 248 / 10%),
+    inset 0 1px 0 oklch(1 0 0 / 95%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+}
+
+.dark .ocean-dock {
+  background-color: oklch(0.2 0.052 252 / 84%);
+  border-color: oklch(0.76 0.11 234 / 22%);
+  box-shadow:
+    0 18px 40px -10px oklch(0.06 0.04 258 / 68%),
+    0 0 0 1px oklch(0.71 0.15 236 / 10%),
+    inset 0 1px 0 oklch(1 0 0 / 12%);
 }
 
 @utility ocean-search-glass {
   background-color: var(--glass-search-bg);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-soft);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
   transition:
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease;
+    border-color 220ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 
   &:focus-within {
     border-color: color-mix(in oklab, var(--primary) 72%, transparent);
@@ -317,37 +341,48 @@
   }
 }
 
+@utility scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+  mask-image: linear-gradient(to right, black 88%, transparent 100%);
+}
+
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Unified 24px Glassmorphism Card with 6px lift, blue glow & scale(0.98) press */
+/* Unified 24px Glassmorphism Card with touch-safe hover lift, blue glow & tactile press */
 @utility card-ocean {
-  border-radius: 1.5rem;
+  border-radius: 1.375rem;
   border: 1px solid var(--glass-border);
   background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
   box-shadow: var(--shadow-soft);
   transition:
     transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 220ms ease;
 
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lift);
-    border-color: color-mix(in oklab, var(--primary) 48%, var(--glass-border));
+  @media (min-width: 640px) {
+    border-radius: 1.5rem;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lift);
+      border-color: color-mix(in oklab, var(--primary) 48%, var(--glass-border));
+    }
   }
 
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.975);
   }
 }
 
 @utility reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(20px);
   transition:
     opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
@@ -360,6 +395,21 @@
 
 @utility page-enter {
   animation: page-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@utility drawer-slide {
+  animation: drawer-slide 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawer-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes page-enter {

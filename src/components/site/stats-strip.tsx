@@ -105,26 +105,26 @@ export function StatsStrip() {
   return (
     <section
       aria-label={t.common.platformHighlights}
-      className="mx-auto mt-3.5 w-full max-w-6xl px-4 sm:mt-16 sm:px-6 lg:mt-[120px]"
+      className="mx-auto mt-8 w-full max-w-6xl px-4 sm:mt-14 sm:px-6 lg:mt-20"
     >
       <div
         ref={containerRef}
         data-testid="stats-strip"
-        className="grid grid-cols-2 gap-2 sm:gap-6 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"
       >
         {items.map(({ key, Icon, value, label }) => (
           <div
             key={key}
-            className="card-ocean flex flex-row items-center justify-start gap-2.5 px-3 py-2.5 text-left sm:flex-col sm:justify-center sm:gap-2 sm:p-7 sm:text-center"
+            className="card-ocean flex flex-row items-center justify-start gap-3 px-3.5 py-3 text-left sm:flex-col sm:justify-center sm:gap-2.5 sm:p-6 sm:text-center"
           >
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:size-11 sm:rounded-2xl">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary shadow-sm sm:size-12 sm:rounded-2xl">
               <Icon className="size-4 sm:size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-base leading-tight font-bold tracking-tight text-foreground tabular-nums sm:text-4xl">
+              <p className="font-display text-lg leading-tight font-bold tracking-tight text-foreground tabular-nums sm:text-3xl lg:text-4xl">
                 {value}
               </p>
-              <p className="truncate text-[11px] leading-tight font-medium text-muted-foreground sm:text-base">
+              <p className="truncate text-[11px] leading-tight font-medium text-muted-foreground sm:text-sm lg:text-base">
                 {label}
               </p>
             </div>

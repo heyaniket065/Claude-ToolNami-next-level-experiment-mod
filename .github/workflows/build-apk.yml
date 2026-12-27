@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - ".github/workflows/build-apk.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Generate signing key
+        working-directory: android
+        run: |
+          keytool -genkeypair -v -keystore toolnami-ci.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias toolnami -storepass toolnami2026 -keypass toolnami2026 \
+            -dname "CN=ToolNami, OU=LuminaLM, O=ToolNami, L=India, C=IN"
+          printf "storeFile=toolnami-ci.jks\nstorePassword=toolnami2026\nkeyAlias=toolnami\nkeyPassword=toolnami2026\n" > keystore.properties
+
+      - name: Build release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToolNami-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
