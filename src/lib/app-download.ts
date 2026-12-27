@@ -1,5 +1,5 @@
 /**
- * Centralized metadata & GitHub Release links for the ToolNami Android APK.
+ * Centralized metadata & verified GitHub download links for the ToolNami Android APK.
  * Updating APK_VERSION / APK_FILE_SIZE_LABEL updates every download button across the app.
  */
 export const GITHUB_REPO_URL =
@@ -13,6 +13,8 @@ export const APK_MIN_ANDROID = "Android 7.0+";
 export const APK_FILE_SIZE_LABEL = "163 KB";
 export const APK_LIVE_URL = "https://toolnami.lovable.app";
 
-export const APK_DOWNLOAD_URL = `${GITHUB_REPO_URL}/releases/download/v${APK_VERSION}/${APK_FILENAME}`;
+export const APK_DOWNLOAD_URL = `${GITHUB_REPO_URL}/raw/refs/heads/main/public/downloads/${APK_FILENAME}`;
+export const APK_GITHUB_FILE_URL = `${GITHUB_REPO_URL}/blob/main/public/downloads/${APK_FILENAME}`;
+export const APK_WEB_MIRROR_URL = `${APK_LIVE_URL}/downloads/${APK_FILENAME}`;
 export const APK_LATEST_URL = `${GITHUB_REPO_URL}/releases/latest`;
 export const APK_RELEASES_URL = `${GITHUB_REPO_URL}/releases/tag/v${APK_VERSION}`;
